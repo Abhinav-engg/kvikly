@@ -1,0 +1,90 @@
+package com.abhinav.kvikly.core.designsystem.theme
+
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+
+internal val Teal50 = Color(0xFFEEF6F6)
+internal val Teal100 = Color(0xFFCCE9E8)
+internal val Teal200 = Color(0xFFA7DEDC)
+internal val Teal300 = Color(0xFF7FD6D4)
+internal val Teal400 = Color(0xFF55D1CD)
+internal val Teal500 = Color(0xFF32C4C0)
+internal val Teal600 = Color(0xFF2C9996)
+internal val Teal700 = Color(0xFF266E6C)
+internal val Teal800 = Color(0xFF1D4746)
+internal val Teal900 = Color(0xFF102322)
+
+internal val Mint50 = Color(0xFFEDF7F5)
+internal val Mint100 = Color(0xFFDDF1ED)
+internal val Mint200 = Color(0xFFCDEBE5)
+internal val Mint300 = Color(0xFFBBE7DD)
+internal val Mint400 = Color(0xFFA9E3D6)
+internal val Mint500 = Color(0xFF8DE9D5)
+internal val Mint600 = Color(0xFF4CDABB)
+internal val Mint700 = Color(0xFF25AF91)
+internal val Mint800 = Color(0xFF1F6556)
+internal val Mint900 = Color(0xFF0F241F)
+
+internal val ScreenTint = Color(0xFFEBFAF8)
+internal val Green600 = Color(0xFF11BF53)
+internal val Red900 = Color(0xFF850000)
+internal val Grey100 = Color(0xFFC2D3CF)
+internal val Grey400 = Color(0xFFAEAEAE)
+internal val Grey600 = Color(0xFF5B5A5A)
+internal val Grey700 = Color(0xFF4F4F4F)
+internal val Grey800 = Color(0xFF2F2F2F)
+
+val LightColorScheme: ColorScheme = lightColorScheme(
+    primary = Teal500,
+    onPrimary = Color.White,
+    primaryContainer = Mint50,
+    onPrimaryContainer = Grey800,
+    secondary = Teal300,
+    onSecondary = Grey800,
+    background = Color.White,
+    onBackground = Grey800,
+    surface = Color.White,
+    onSurface = Grey800,
+    surfaceVariant = Mint50,
+    onSurfaceVariant = Color(0xFF4F4F4F),
+    outline = Grey400,
+    error = Red900,
+    onError = Color.White,
+)
+
+val DarkColorScheme: ColorScheme = darkColorScheme(
+)
+
+data class KviklyColors(
+    val success: Color,
+    val otpBoxBorder: Color,
+    val buttonDisabled: Color,
+    val onButtonDisabled: Color,
+    val onButton: Color,
+    val screenGradient: Brush,
+    val buttonGradient: Brush,
+)
+
+val LightKviklyColors = KviklyColors(
+    success = Green600,
+    otpBoxBorder = Grey400,
+    buttonDisabled = Grey100,
+    onButtonDisabled = Grey600,
+    onButton = Teal900,
+    screenGradient = Brush.verticalGradient(listOf(ScreenTint, Color.White)),
+    buttonGradient = Brush.verticalGradient(listOf(Mint500, Teal500)),
+)
+
+val DarkKviklyColours = KviklyColors(
+    success = Green600,
+    otpBoxBorder = Grey400,
+    buttonDisabled = Grey100,
+    onButtonDisabled = Grey600,
+    onButton = Teal900,
+    screenGradient = Brush.verticalGradient(listOf(ScreenTint, Color.White)),
+    buttonGradient = Brush.verticalGradient(listOf(Mint500, Teal500)),
+
+)
