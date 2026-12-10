@@ -4,8 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.abhinav.kvickly.core.designsystem.components.AuthBackground
 import com.abhinav.kvickly.core.designsystem.theme.KvicklyTheme
+import com.abhinav.kvickly.navigation.KvicklyNavHost
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -13,10 +13,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             KvicklyTheme {
-                // Your content here
-                AuthBackground{
-
-                }
+                KvicklyNavHost()
             }
         }
     }

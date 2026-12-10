@@ -1,7 +1,6 @@
 package com.abhinav.kvickly.core.designsystem.theme
 
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -37,6 +36,11 @@ internal val Grey600 = Color(0xFF5B5A5A)
 internal val Grey700 = Color(0xFF4F4F4F)
 internal val Grey800 = Color(0xFF2F2F2F)
 internal val AuthCircleColor = Color(0xFF29FFD3)
+internal val AuthIconTeal = Color(0xFF33C5C0)
+internal val OtpFocusedTeal = Color(0xFF3AC7C2)
+internal val AuthSubtitleGray = Color(0xFF434343)
+internal val PhoneCodeGray = Color(0xFF3C3C3C)
+internal val TextLinkGray = Color(0xFF4E4E4E)
 
 val LightColorScheme: ColorScheme = lightColorScheme(
     primary = Teal500,
@@ -49,19 +53,30 @@ val LightColorScheme: ColorScheme = lightColorScheme(
     onBackground = Grey800,
     surface = Color.White,
     onSurface = Grey800,
+    surfaceContainerLow = Color.White,
+    surfaceContainer = Color.White,
+    surfaceContainerHigh = Color.White,
     surfaceVariant = Mint50,
-    onSurfaceVariant = Color(0xFF4F4F4F),
+    onSurfaceVariant = Grey700,
     outline = Grey400,
     error = Red900,
     onError = Color.White,
 )
 
-val DarkColorScheme: ColorScheme = darkColorScheme(
-)
+val DarkColorScheme: ColorScheme = LightColorScheme
 
 data class KvicklyColors(
     val success: Color,
     val otpBoxBorder: Color,
+    val otpBoxFocusedBorder: Color,
+    val inputFocusedBorder: Color,
+    val otpDigit: Color,
+    val authIcon: Color,
+    val authTitle: Color,
+    val authSubtitle: Color,
+    val phoneCodeText: Color,
+    val textLink: Color,
+    val resendDisabled: Color,
     val buttonDisabled: Color,
     val onButtonDisabled: Color,
     val onButton: Color,
@@ -72,22 +87,22 @@ data class KvicklyColors(
 
 val LightKvicklyColors = KvicklyColors(
     success = Green600,
-    otpBoxBorder = Grey400,
+    otpBoxBorder = Color.Black,
+    otpBoxFocusedBorder = OtpFocusedTeal,
+    inputFocusedBorder = OtpFocusedTeal,
+    otpDigit = Color.Black,
+    authIcon = AuthIconTeal,
+    authTitle = Color.Black,
+    authSubtitle = AuthSubtitleGray,
+    phoneCodeText = PhoneCodeGray,
+    textLink = TextLinkGray,
+    resendDisabled = Grey600,
     buttonDisabled = Grey100,
-    onButtonDisabled = Grey600,
-    onButton = Teal900,
+    onButtonDisabled = Grey700,
+    onButton = Color.Black,
     screenGradient = Brush.verticalGradient(listOf(ScreenTint, Color.White)),
     buttonGradient = Brush.verticalGradient(listOf(Mint500, Teal500)),
     authCircleColor = AuthCircleColor,
 )
 
-val DarkKvicklyColours = KvicklyColors(
-    success = Green600,
-    otpBoxBorder = Grey400,
-    buttonDisabled = Grey100,
-    onButtonDisabled = Grey600,
-    onButton = Teal900,
-    screenGradient = Brush.verticalGradient(listOf(ScreenTint, Color.White)),
-    buttonGradient = Brush.verticalGradient(listOf(Mint500, Teal500)),
-    authCircleColor = AuthCircleColor,
-)
+val DarkKvicklyColours: KvicklyColors = LightKvicklyColors

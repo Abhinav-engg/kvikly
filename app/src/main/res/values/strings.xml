@@ -1,3 +1,22 @@
 <resources>
     <string name="app_name">Kvickly</string>
+    <string name="kvickly_logo_content_description">Kvickly</string>
+    <string name="default_country_code">+91</string>
+    <string name="phone_number_placeholder">Enter your phone number</string>
+    <string name="select_country_code_content_description">Select country code</string>
+    <string name="resend_code">Resend code</string>
+    <string name="resend_code_timer_format">\ (%1$02d:%2$02d)</string>
+    <string name="phone_auth_title">Enter your Phone number</string>
+    <string name="phone_auth_subtitle">We\'ll send you a text with a verification code.</string>
+    <string name="otp_auth_title">Enter verification code</string>
+    <string name="otp_auth_subtitle">A 6 digit verification code has been sent to\n%1$s %2$s</string>
+    <string name="continue_action">Continue</string>
+    <string name="skip_action">Skip</string>
+    <string name="back_action">Back</string>
+    <string name="country_picker_title">Select country</string>
+    <string name="country_india_name">India</string>
+    <string name="country_india_flag">🇮🇳</string>
+    <string name="home_placeholder_title">Home</string>
+    <string name="otp_verified">OTP verified</string>
+    <string name="otp_incorrect">Incorrect OTP</string>
 </resources>

@@ -63,7 +63,7 @@ val KvicklyTypography = Typography(
     labelSmall = style(FontWeight.Medium, 10, 14, 0.4),
 )
 
-val OtpDigitStyle = style(FontWeight.Medium, 20, 24)
+val OtpDigitStyle = style(FontWeight.Normal, 24, 24)
 val PriceStyle = style(FontWeight.SemiBold, 24, 30)
 val PriceSmallStyle = style(FontWeight.SemiBold, 16, 22)
 val CaptionStyle = style(FontWeight.Normal, 10, 14, 0.2)
