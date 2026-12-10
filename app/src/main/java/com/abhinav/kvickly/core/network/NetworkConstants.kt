@@ -1,0 +1,60 @@
+package com.abhinav.kvickly.core.network
+
+internal object NetworkConstants {
+    const val CONNECT_TIMEOUT_SECONDS = 15L
+    const val READ_TIMEOUT_SECONDS = 20L
+    const val WRITE_TIMEOUT_SECONDS = 15L
+    const val CALL_TIMEOUT_SECONDS = 30L
+
+    const val HEADER_AUTHORIZATION = "Authorization"
+    const val HEADER_COOKIE = "Cookie"
+    const val HEADER_SET_COOKIE = "Set-Cookie"
+    const val HEADER_DATE = "Date"
+    const val HEADER_RETRY_AFTER = "Retry-After"
+    const val HEADER_ACCEPT = "Accept"
+    const val BEARER_PREFIX = "Bearer "
+    const val MEDIA_TYPE_JSON = "application/json"
+    const val REFRESH_COOKIE_NAME = "refreshToken"
+
+    const val REQUEST_OTP_PATH = "auth/otp/request"
+    const val VERIFY_OTP_PATH = "auth/otp/verify"
+    const val REFRESH_TOKEN_PATH = "auth/refresh"
+    const val LOGOUT_PATH = "auth/logout"
+    const val ME_PATH = "api/v1/me"
+
+    val PUBLIC_AUTH_PATHS = setOf(
+        "/$REQUEST_OTP_PATH",
+        "/$VERIFY_OTP_PATH",
+        "/$REFRESH_TOKEN_PATH",
+    )
+
+    val REFRESH_COOKIE_PATHS = setOf(
+        "/$REFRESH_TOKEN_PATH",
+        "/$LOGOUT_PATH",
+    )
+
+    const val MAX_AUTH_RETRIES = 1
+    const val MIN_RETRY_AFTER_SECONDS = 0L
+
+    const val HTTP_INVALID_RESPONSE = 0
+    const val HTTP_BAD_REQUEST = 400
+    const val HTTP_UNAUTHORIZED = 401
+    const val HTTP_FORBIDDEN = 403
+    const val HTTP_NOT_FOUND = 404
+    const val HTTP_CONFLICT = 409
+    const val HTTP_TOO_MANY_REQUESTS = 429
+    const val HTTP_SERVER_ERROR_MIN = 500
+    const val HTTP_SERVER_ERROR_MAX = 599
+
+    const val ERROR_OTP_RESEND_COOLDOWN = "OTP_RESEND_COOLDOWN"
+    const val ERROR_OTP_RATE_LIMITED = "OTP_RATE_LIMITED"
+    const val ERROR_OTP_EXPIRED = "OTP_EXPIRED"
+    const val ERROR_OTP_INVALID = "OTP_INVALID"
+    const val ERROR_ACCOUNT_SUSPENDED = "ACCOUNT_SUSPENDED"
+    const val ERROR_REFRESH_TOKEN_INVALID = "REFRESH_TOKEN_INVALID"
+    const val ERROR_REFRESH_TOKEN_REUSED = "REFRESH_TOKEN_REUSED"
+    const val ERROR_REFRESH_TOKEN_EXPIRED = "REFRESH_TOKEN_EXPIRED"
+    const val ERROR_REFRESH_TOKEN_CONFLICT = "REFRESH_TOKEN_CONFLICT"
+    const val ERROR_USER_NOT_FOUND = "USER_NOT_FOUND"
+    const val ERROR_ROLE_MISMATCH = "ROLE_MISMATCH"
+}
