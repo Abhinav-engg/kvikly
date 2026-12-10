@@ -36,6 +36,7 @@ internal val Grey400 = Color(0xFFAEAEAE)
 internal val Grey600 = Color(0xFF5B5A5A)
 internal val Grey700 = Color(0xFF4F4F4F)
 internal val Grey800 = Color(0xFF2F2F2F)
+internal val AuthCircleColor = Color(0xFF29FFD3)
 
 val LightColorScheme: ColorScheme = lightColorScheme(
     primary = Teal500,
@@ -66,6 +67,7 @@ data class KviklyColors(
     val onButton: Color,
     val screenGradient: Brush,
     val buttonGradient: Brush,
+    val authCircleColor: Color,
 )
 
 val LightKviklyColors = KviklyColors(
@@ -76,6 +78,7 @@ val LightKviklyColors = KviklyColors(
     onButton = Teal900,
     screenGradient = Brush.verticalGradient(listOf(ScreenTint, Color.White)),
     buttonGradient = Brush.verticalGradient(listOf(Mint500, Teal500)),
+    authCircleColor = AuthCircleColor,
 )
 
 val DarkKviklyColours = KviklyColors(
@@ -86,5 +89,5 @@ val DarkKviklyColours = KviklyColors(
     onButton = Teal900,
     screenGradient = Brush.verticalGradient(listOf(ScreenTint, Color.White)),
     buttonGradient = Brush.verticalGradient(listOf(Mint500, Teal500)),
-
+    authCircleColor = AuthCircleColor,
 )

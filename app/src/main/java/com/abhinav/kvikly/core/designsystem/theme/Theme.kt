@@ -1,4 +1,4 @@
-package com.kvickly.core.designsystem.theme
+package com.abhinav.kvikly.core.designsystem.theme
 
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -10,18 +10,10 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
-import com.abhinav.kvikly.core.designsystem.theme.DarkColorScheme
-import com.abhinav.kvikly.core.designsystem.theme.LightColorScheme
-import com.abhinav.kvikly.core.designsystem.theme.DarkKviklyColours
-import com.abhinav.kvikly.core.designsystem.theme.KviklyColors
-import com.abhinav.kvikly.core.designsystem.theme.KviklyTypography
-import com.abhinav.kvikly.core.designsystem.theme.LightKviklyColors
-import com.abhinav.kvikly.core.designsystem.theme.LocalSpacing
-import com.abhinav.kvikly.core.designsystem.theme.Spacing
 
 val LocalKviklyColors = staticCompositionLocalOf { LightKviklyColors }
 val MaterialTheme.kviklyColors: KviklyColors
-    @Composable @ReadOnlyComposable get() = LocalKviklyColors.current
+@Composable @ReadOnlyComposable get() = LocalKviklyColors.current
 @Composable
 fun KviklyTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
