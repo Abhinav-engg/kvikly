@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.abhinav.kvikly"
+    namespace = "com.abhinav.kvickly"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.abhinav.kvikly"
+        applicationId = "com.abhinav.kvickly"
         minSdk = 26
         targetSdk = 37
         versionCode = 1

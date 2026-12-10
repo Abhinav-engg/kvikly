@@ -1,4 +1,4 @@
-package com.abhinav.kvikly.core.designsystem.theme
+package com.abhinav.kvickly.core.designsystem.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
@@ -59,7 +59,7 @@ val LightColorScheme: ColorScheme = lightColorScheme(
 val DarkColorScheme: ColorScheme = darkColorScheme(
 )
 
-data class KviklyColors(
+data class KvicklyColors(
     val success: Color,
     val otpBoxBorder: Color,
     val buttonDisabled: Color,
@@ -70,7 +70,7 @@ data class KviklyColors(
     val authCircleColor: Color,
 )
 
-val LightKviklyColors = KviklyColors(
+val LightKvicklyColors = KvicklyColors(
     success = Green600,
     otpBoxBorder = Grey400,
     buttonDisabled = Grey100,
@@ -81,7 +81,7 @@ val LightKviklyColors = KviklyColors(
     authCircleColor = AuthCircleColor,
 )
 
-val DarkKviklyColours = KviklyColors(
+val DarkKvicklyColours = KvicklyColors(
     success = Green600,
     otpBoxBorder = Grey400,
     buttonDisabled = Grey100,

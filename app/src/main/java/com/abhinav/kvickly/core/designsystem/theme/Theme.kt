@@ -1,4 +1,4 @@
-package com.abhinav.kvikly.core.designsystem.theme
+package com.abhinav.kvickly.core.designsystem.theme
 
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -11,16 +11,16 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
-val LocalKviklyColors = staticCompositionLocalOf { LightKviklyColors }
-val MaterialTheme.kviklyColors: KviklyColors
-@Composable @ReadOnlyComposable get() = LocalKviklyColors.current
+val LocalKvicklyColors = staticCompositionLocalOf { LightKvicklyColors }
+val MaterialTheme.kvicklyColors: KvicklyColors
+@Composable @ReadOnlyComposable get() = LocalKvicklyColors.current
 @Composable
-fun KviklyTheme(
+fun KvicklyTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit,
 ) {
     val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
-    val extraColors = if (darkTheme) DarkKviklyColours else LightKviklyColors
+    val extraColors = if (darkTheme) DarkKvicklyColours else LightKvicklyColors
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -34,13 +34,13 @@ fun KviklyTheme(
     }
 
     CompositionLocalProvider(
-        LocalKviklyColors provides extraColors,
+        LocalKvicklyColors provides extraColors,
         LocalSpacing provides Spacing(),
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = KviklyTypography,
-            shapes = KviklyShapes,
+            typography = KvicklyTypography,
+            shapes = KvicklyShapes,
             content = content,
         )
     }

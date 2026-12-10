@@ -1,4 +1,4 @@
-package com.abhinav.kvikly.core.designsystem.theme
+package com.abhinav.kvickly.core.designsystem.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.ExperimentalTextApi
@@ -9,7 +9,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.abhinav.kvikly.R
+import com.abhinav.kvickly.R
 
 
 
@@ -21,7 +21,7 @@ private fun googleSansFlex(weight: FontWeight) = Font(
     variationSettings = FontVariation.Settings(weight, FontStyle.Normal),
 )
 
-val KviklyFontFamily = FontFamily(
+val KvicklyFontFamily = FontFamily(
     googleSansFlex(FontWeight.Normal),
     googleSansFlex(FontWeight.Medium),
     googleSansFlex(FontWeight.SemiBold),
@@ -34,14 +34,14 @@ private fun style(
     lineHeight: Int,
     letterSpacing: Double = 0.0,
 ) = TextStyle(
-    fontFamily = KviklyFontFamily,
+    fontFamily = KvicklyFontFamily,
     fontWeight = weight,
     fontSize = size.sp,
     lineHeight = lineHeight.sp,
     letterSpacing = letterSpacing.sp,
 )
 
-val KviklyTypography = Typography(
+val KvicklyTypography = Typography(
     displayLarge = style(FontWeight.Bold, 24, 32),
     displayMedium = style(FontWeight.SemiBold, 24, 32),
     displaySmall = style(FontWeight.Medium, 24, 32),

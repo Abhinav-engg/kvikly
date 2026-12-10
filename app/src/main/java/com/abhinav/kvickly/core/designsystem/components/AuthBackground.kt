@@ -1,4 +1,4 @@
-package com.abhinav.kvikly.core.designsystem.components
+package com.abhinav.kvickly.core.designsystem.components
 
 import android.os.Build
 import androidx.compose.foundation.Canvas
@@ -17,8 +17,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.abhinav.kvikly.R
-import com.abhinav.kvikly.core.designsystem.theme.kviklyColors
+import com.abhinav.kvickly.R
+import com.abhinav.kvickly.core.designsystem.theme.kvicklyColors
 
 private const val FRAME_WIDTH = 393f
 private const val GLOW_CENTER_X = 353.5f
@@ -32,7 +32,7 @@ fun AuthBackground(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
-    val glowColor = MaterialTheme.kviklyColors.authCircleColor
+    val glowColor = MaterialTheme.kvicklyColors.authCircleColor
     val supportsBlur = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
     val canvasModifier = if (supportsBlur) {

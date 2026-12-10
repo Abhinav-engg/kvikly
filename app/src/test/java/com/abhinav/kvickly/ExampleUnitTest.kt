@@ -1,4 +1,4 @@
-package com.abhinav.kvikly
+package com.abhinav.kvickly
 
 import org.junit.Test
 

@@ -1,4 +1,4 @@
-package com.abhinav.kvikly.core.designsystem.theme
+package com.abhinav.kvickly.core.designsystem.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
