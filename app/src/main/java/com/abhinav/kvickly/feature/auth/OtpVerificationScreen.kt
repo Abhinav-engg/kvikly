@@ -80,13 +80,7 @@ fun OtpVerificationScreen(
                 }
             },
             state = otpState,
-            onOtpComplete = { completedCode ->
-                otpState = if (completedCode == AuthConstants.DEMO_VALID_OTP) {
-                    OtpState.Success
-                } else {
-                    OtpState.Error
-                }
-            },
+            onOtpComplete = {},
             length = AuthConstants.OTP_LENGTH,
         )
         Spacer(modifier = Modifier.height(spacing.md))
