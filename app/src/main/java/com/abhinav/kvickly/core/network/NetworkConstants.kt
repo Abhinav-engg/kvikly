@@ -21,6 +21,8 @@ internal object NetworkConstants {
     const val REFRESH_TOKEN_PATH = "auth/refresh"
     const val LOGOUT_PATH = "auth/logout"
     const val ME_PATH = "api/v1/me"
+    const val OTP_PATH_PREFIX = "/auth/otp/"
+    const val ROOT_PATH = "/"
 
     val PUBLIC_AUTH_PATHS = setOf(
         "/$REQUEST_OTP_PATH",
@@ -33,8 +35,15 @@ internal object NetworkConstants {
         "/$LOGOUT_PATH",
     )
 
+    const val INITIAL_RETRY_COUNT = 0
     const val MAX_AUTH_RETRIES = 1
     const val MIN_RETRY_AFTER_SECONDS = 0L
+    const val ZERO_SECONDS = 0L
+    const val ZERO_MILLIS = 0L
+    const val MILLIS_PER_SECOND = 1000L
+    const val NANOS_PER_MILLI = 1_000_000L
+    const val PROACTIVE_REFRESH_LEEWAY_SECONDS = 30L
+    const val FORCED_LOGOUT_BUFFER_CAPACITY = 1
 
     const val HTTP_INVALID_RESPONSE = 0
     const val HTTP_BAD_REQUEST = 400
