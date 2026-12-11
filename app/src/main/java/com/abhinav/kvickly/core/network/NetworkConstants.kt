@@ -44,6 +44,7 @@ internal object NetworkConstants {
     const val NANOS_PER_MILLI = 1_000_000L
     const val PROACTIVE_REFRESH_LEEWAY_SECONDS = 30L
     const val FORCED_LOGOUT_BUFFER_CAPACITY = 1
+    const val REFRESHED_SESSION_BUFFER_CAPACITY = 4
 
     const val HTTP_INVALID_RESPONSE = 0
     const val HTTP_BAD_REQUEST = 400
