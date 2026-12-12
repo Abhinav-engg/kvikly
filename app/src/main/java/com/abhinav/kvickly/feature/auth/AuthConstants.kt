@@ -5,10 +5,12 @@ internal object AuthConstants {
     const val OTP_LENGTH = 6
     const val OTP_RESEND_TIMEOUT_SECONDS = 30
     const val ONE_SECOND_MS = 1000L
-    const val OTP_AUTO_NAVIGATE_DELAY_MS = 1100L
     const val IME_HIDE_TIMEOUT_MS = 300L
     const val SMS_CONSENT_TIMEOUT_MS = 300_000L
     const val CLICK_DEBOUNCE_MS = 500L
+    const val LOGOUT_REMOTE_TIMEOUT_MS = 2000L
+    const val SUPPORT_EMAIL = "support@kvickly.com"
+    const val MAILTO_SCHEME = "mailto"
 
     const val DEFAULT_COUNTRY_CODE = "+91"
     const val INDIA_DIALING_DIGITS = "91"

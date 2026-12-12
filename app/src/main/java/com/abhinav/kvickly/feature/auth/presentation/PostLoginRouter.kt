@@ -23,11 +23,6 @@ sealed interface PostLoginDestination {
         override val roleMismatch: RoleMismatch? = null,
     ) : PostLoginDestination
 
-    data class ProfileSetup(
-        val user: User,
-        override val roleMismatch: RoleMismatch? = null,
-    ) : PostLoginDestination
-
     data class Home(
         val user: User,
         override val roleMismatch: RoleMismatch? = null,
@@ -50,7 +45,6 @@ object PostLoginRouter {
             user.status == UserStatus.SUSPENDED -> PostLoginDestination.Blocked(user)
             user.status == UserStatus.PENDING_VERIFICATION -> PostLoginDestination.WorkerPending(user, roleMismatch)
             resolvedRole == null -> PostLoginDestination.RoleSelection(user, roleMismatch)
-            user.name.isNullOrBlank() -> PostLoginDestination.ProfileSetup(user, roleMismatch)
             else -> PostLoginDestination.Home(user, roleMismatch)
         }
 

@@ -9,10 +9,12 @@ data class PhoneAuthUiState(
     val selectedRole: UserRole? = null,
     val isPhoneValid: Boolean = false,
     val isSubmitting: Boolean = false,
+    val isSkipping: Boolean = false,
     val isOffline: Boolean = false,
+    val fromGuestProfile: Boolean = false,
     val errorMessage: UiText? = null,
     val noticeMessage: UiText? = null,
 ) {
     val canSubmit: Boolean
-        get() = isPhoneValid && !isSubmitting
+        get() = isPhoneValid && !isSubmitting && !isSkipping
 }

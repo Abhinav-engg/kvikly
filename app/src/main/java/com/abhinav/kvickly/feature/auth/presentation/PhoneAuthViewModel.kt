@@ -16,6 +16,7 @@ import com.abhinav.kvickly.feature.auth.domain.models.UserRole
 import com.abhinav.kvickly.feature.auth.domain.usecase.RequestOtpUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,6 +25,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @HiltViewModel
 class PhoneAuthViewModel @Inject constructor(
@@ -61,6 +63,10 @@ class PhoneAuthViewModel @Inject constructor(
     init {
         observeConnectivity()
         restorePendingPhoneIfEmpty()
+    }
+
+    fun setFromGuestProfile(fromGuestProfile: Boolean) {
+        _uiState.update { it.copy(fromGuestProfile = fromGuestProfile) }
     }
 
     fun applyInitialPrefill(
@@ -152,7 +158,7 @@ class PhoneAuthViewModel @Inject constructor(
 
     fun onContinueClick() {
         val state = _uiState.value
-        if (state.isSubmitting || !debouncer.canTrigger()) return
+        if (state.isSubmitting || state.isSkipping || !debouncer.canTrigger()) return
         if (PhoneNormalizer.normalize(state.phoneNumber) == null) {
             _uiState.update { it.copy(errorMessage = UiText(R.string.auth_error_invalid_phone)) }
             return
@@ -183,10 +189,18 @@ class PhoneAuthViewModel @Inject constructor(
     }
 
     fun onSkipClick() {
-        if (_uiState.value.isSubmitting || !debouncer.canTrigger()) return
-        authGate.cancel()
-        authRepository.enterGuestMode()
+        val state = _uiState.value
+        if (state.fromGuestProfile || state.isSubmitting || state.isSkipping || !debouncer.canTrigger()) {
+            return
+        }
+        _uiState.update { it.copy(isSkipping = true) }
         viewModelScope.launch {
+            authGate.cancel()
+            withContext(NonCancellable) {
+                authRepository.markLoginSkipped()
+            }
+            authRepository.enterGuestMode()
+            _uiState.update { it.copy(isSkipping = false) }
             _events.send(PhoneAuthEvent.NavigateToGuestHome)
         }
     }

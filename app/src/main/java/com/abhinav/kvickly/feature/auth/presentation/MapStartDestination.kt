@@ -10,6 +10,7 @@ internal fun mapStartDestination(startDestination: StartDestination): AppStartDe
         is StartDestination.Blocked ->
             AppStartDestination.PostLogin(PostLoginRouter.route(startDestination.reason, startDestination.user))
         is StartDestination.OtpVerification -> AppStartDestination.OtpVerification
+        StartDestination.Guest -> AppStartDestination.Guest
         is StartDestination.PhoneEntry -> {
             val notice = when {
                 startDestination.showOtpExpiredNotice -> UiText(R.string.otp_expired_request_new)

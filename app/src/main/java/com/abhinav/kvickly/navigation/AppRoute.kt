@@ -5,17 +5,31 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed interface AppRoute {
     @Serializable
-    data object AuthGraph : AppRoute
+    data class RoleSelection(
+        val isPostLogin: Boolean = false,
+        val fromGuestProfile: Boolean = false,
+    ) : AppRoute
 
     @Serializable
-    data object PhoneAuth : AppRoute
+    data class PhoneAuth(
+        val roleName: String? = null,
+        val prefilledPhone: String? = null,
+        val prefilledCountryCode: String? = null,
+        val noticeResId: Int? = null,
+        val fromGuestProfile: Boolean = false,
+    ) : AppRoute
 
     @Serializable
-    data class OtpVerification(
-        val countryCode: String,
-        val phoneNumber: String,
+    data object OtpVerification : AppRoute
+
+    @Serializable
+    data class AccountStatus(
+        val status: String,
     ) : AppRoute
 
     @Serializable
     data object Home : AppRoute
+
+    @Serializable
+    data object Profile : AppRoute
 }

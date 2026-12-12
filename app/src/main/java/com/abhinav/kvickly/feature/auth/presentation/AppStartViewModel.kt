@@ -21,6 +21,8 @@ sealed interface AppStartDestination {
 
     data object OtpVerification : AppStartDestination
 
+    data object Guest : AppStartDestination
+
     data class PhoneEntry(
         val prefilledPhone: String? = null,
         val prefilledCountryCode: String? = null,
