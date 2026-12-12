@@ -57,4 +57,17 @@ class SessionStore @Inject constructor(
             preferences.clear()
         }
     }
+
+    suspend fun setLoginSkipped(skipped: Boolean) {
+        dataStore.edit { preferences ->
+            if (skipped) {
+                preferences[SessionPreferenceKeys.SKIPPED_LOGIN] = true
+            } else if (SessionPreferenceKeys.SKIPPED_LOGIN in preferences) {
+                preferences.remove(SessionPreferenceKeys.SKIPPED_LOGIN)
+            }
+        }
+    }
+
+    suspend fun isLoginSkipped(): Boolean =
+        dataStore.readPreferencesSafe()[SessionPreferenceKeys.SKIPPED_LOGIN] == true
 }

@@ -4,6 +4,8 @@ import com.abhinav.kvickly.core.network.ApiErrorParser
 import com.abhinav.kvickly.core.network.ApiResult
 import com.abhinav.kvickly.core.network.AppError
 import com.abhinav.kvickly.core.network.AuthApi
+import com.abhinav.kvickly.core.network.ConnectivityObserver
+import com.abhinav.kvickly.core.network.RefreshAuthApi
 import com.abhinav.kvickly.core.network.RefreshOutcome
 import com.abhinav.kvickly.core.network.ServerClock
 import com.abhinav.kvickly.core.network.dto.OtpRequestDto
@@ -31,8 +33,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
 @Singleton
-class AuthRepositoryImpl @Inject constructor(
+class AuthRepositoryImpl internal constructor(
     private val authApi: AuthApi,
+    private val logoutAuthApi: AuthApi,
     private val apiErrorParser: ApiErrorParser,
     private val serverClock: ServerClock,
     private val pendingOtpStore: PendingOtpStore,
@@ -40,7 +43,32 @@ class AuthRepositoryImpl @Inject constructor(
     private val sessionStore: SessionStore,
     private val authGate: AuthGate,
     private val deviceIdProvider: DeviceIdProvider,
+    private val isCurrentlyOnline: () -> Boolean,
 ) : AuthRepository {
+    @Inject
+    constructor(
+        authApi: AuthApi,
+        @RefreshAuthApi logoutAuthApi: AuthApi,
+        apiErrorParser: ApiErrorParser,
+        serverClock: ServerClock,
+        pendingOtpStore: PendingOtpStore,
+        sessionManager: SessionManager,
+        sessionStore: SessionStore,
+        authGate: AuthGate,
+        deviceIdProvider: DeviceIdProvider,
+        connectivityObserver: ConnectivityObserver,
+    ) : this(
+        authApi = authApi,
+        logoutAuthApi = logoutAuthApi,
+        apiErrorParser = apiErrorParser,
+        serverClock = serverClock,
+        pendingOtpStore = pendingOtpStore,
+        sessionManager = sessionManager,
+        sessionStore = sessionStore,
+        authGate = authGate,
+        deviceIdProvider = deviceIdProvider,
+        isCurrentlyOnline = connectivityObserver::isCurrentlyOnline,
+    )
     override fun observePendingOtp(): Flow<PendingOtp?> = pendingOtpStore.pendingOtpFlow
 
     override suspend fun getPendingOtp(): PendingOtp? = pendingOtpStore.getPendingOtp()
@@ -87,6 +115,7 @@ class AuthRepositoryImpl @Inject constructor(
                         is AuthState.Guest -> AuthResult.Failure(AuthError.Unknown())
                         is AuthState.Blocked -> {
                             pendingOtpStore.clear()
+                            sessionStore.setLoginSkipped(false)
                             if (authState.reason == BlockedReason.SUSPENDED) {
                                 AuthResult.Failure(AuthError.AccountSuspended())
                             } else {
@@ -95,6 +124,7 @@ class AuthRepositoryImpl @Inject constructor(
                         }
                         is AuthState.Authenticated, AuthState.Loading, AuthState.OtpPending -> {
                             pendingOtpStore.clear()
+                            sessionStore.setLoginSkipped(false)
                             AuthResult.Success(session)
                         }
                     }
@@ -149,12 +179,24 @@ class AuthRepositoryImpl @Inject constructor(
         sessionManager.enterGuestMode()
     }
 
+    override suspend fun markLoginSkipped() {
+        sessionStore.setLoginSkipped(true)
+    }
+
+    override suspend fun clearLoginSkipped() {
+        sessionStore.setLoginSkipped(false)
+    }
+
+    override suspend fun isLoginSkipped(): Boolean = sessionStore.isLoginSkipped()
+
     override suspend fun logoutRemote() {
-        safeApiCall(apiErrorParser) { authApi.logout() }
+        if (!isCurrentlyOnline()) return
+        safeApiCall(apiErrorParser) { logoutAuthApi.logout() }
     }
 
     override suspend fun clearLocalAuthState() {
         sessionManager.logout()
+        sessionStore.setLoginSkipped(false)
         pendingOtpStore.clear()
         authGate.clear()
     }

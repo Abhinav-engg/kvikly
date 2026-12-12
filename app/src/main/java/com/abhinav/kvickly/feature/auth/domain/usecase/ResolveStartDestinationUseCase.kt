@@ -20,11 +20,18 @@ class ResolveStartDestinationUseCase @Inject constructor(
         }
         val sessionExpired = sessionResult is RestoredSession.Expired
         val pendingOtp = authRepository.getPendingOtp()
-        if (pendingOtp != null) {
-            if (!OtpTimerCalculator.isExpired(pendingOtp, serverClock.nowMillis())) {
-                authRepository.markOtpPending()
-                return StartDestination.OtpVerification(pendingOtp)
+        if (pendingOtp != null && !OtpTimerCalculator.isExpired(pendingOtp, serverClock.nowMillis())) {
+            authRepository.markOtpPending()
+            return StartDestination.OtpVerification(pendingOtp)
+        }
+        if (authRepository.isLoginSkipped()) {
+            if (pendingOtp != null) {
+                authRepository.clearPendingOtp()
             }
+            authRepository.enterGuestMode()
+            return StartDestination.Guest
+        }
+        if (pendingOtp != null) {
             authRepository.clearPendingOtp()
             authRepository.enterGuestMode()
             return StartDestination.PhoneEntry(

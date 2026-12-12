@@ -56,11 +56,10 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.abhinav.kvickly.R
-import com.abhinav.kvickly.core.designsystem.theme.KvicklyTheme
+import com.abhinav.kvickly.core.designsystem.theme.DesignSystemConstants
 import com.abhinav.kvickly.core.designsystem.theme.OtpDigitStyle
 import com.abhinav.kvickly.core.designsystem.theme.kvicklyColors
 import com.abhinav.kvickly.core.designsystem.theme.spacing
@@ -70,6 +69,7 @@ import kotlinx.coroutines.launch
 
 enum class OtpState {
     Default,
+    Loading,
     Success,
     Error,
 }
@@ -92,7 +92,10 @@ fun OtpTextField(
     state: OtpState,
     onOtpComplete: (String) -> Unit,
     modifier: Modifier = Modifier,
-    length: Int = 6,
+    length: Int = DesignSystemConstants.DEFAULT_OTP_LENGTH,
+    enabled: Boolean = true,
+    helperText: String? = null,
+    refocusKey: Int = 0,
 ) {
     require(length > 0)
 
@@ -111,7 +114,14 @@ fun OtpTextField(
     var isFocused by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        if (!isInspectionMode) {
+        if (!isInspectionMode && enabled) {
+            focusRequester.requestFocus()
+            keyboardController?.show()
+        }
+    }
+
+    LaunchedEffect(refocusKey) {
+        if (refocusKey > 0 && !isInspectionMode && enabled) {
             focusRequester.requestFocus()
             keyboardController?.show()
         }
@@ -121,6 +131,8 @@ fun OtpTextField(
         otp = normalizedOtp,
         state = state,
         length = length,
+        enabled = enabled,
+        helperText = helperText,
         isFocused = isFocused,
         modifier = modifier,
         textFieldContainer = { isInputLocked, boxesContent ->
@@ -138,15 +150,15 @@ fun OtpTextField(
                     ),
                     onValueChange = { newValue ->
                         if (isInputLocked) return@BasicTextField
-                        val filtered = newValue.text.filter { it in '0'..'9' }.take(length)
+                        val filtered = extractOtpInput(currentOtp, newValue.text, length)
                         if (filtered != currentOtp) {
-                            val previousLength = currentOtp.length
                             currentOnOtpChange(filtered)
-                            if (filtered.length == length && previousLength < length) {
+                            if (filtered.length == length) {
                                 currentOnOtpComplete(filtered)
                             }
                         }
                     },
+                    enabled = enabled,
                     singleLine = true,
                     maxLines = 1,
                     keyboardOptions = KeyboardOptions(
@@ -189,6 +201,8 @@ private fun OtpTextFieldContent(
     otp: String,
     state: OtpState,
     length: Int,
+    enabled: Boolean,
+    helperText: String?,
     isFocused: Boolean,
     modifier: Modifier = Modifier,
     textFieldContainer: @Composable (
@@ -201,7 +215,6 @@ private fun OtpTextFieldContent(
     val errorColor = MaterialTheme.colorScheme.error
     val isInspectionMode = LocalInspectionMode.current
 
-    var isResultAnimating by remember { mutableStateOf(false) }
     var helperVisible by remember { mutableStateOf(false) }
 
     val borderColorAnims = remember(length) {
@@ -220,15 +233,14 @@ private fun OtpTextFieldContent(
         if (isInspectionMode) return@LaunchedEffect
 
         when (state) {
-            OtpState.Default -> {
-                isResultAnimating = false
+            OtpState.Default, OtpState.Loading -> {
                 helperVisible = false
                 coroutineScope {
                     for (index in 0 until length) {
-                        val targetColor = if (isFocused && index == otp.length) {
-                            colors.otpBoxFocusedBorder
-                        } else {
-                            colors.otpBoxBorder
+                        val targetColor = when {
+                            state == OtpState.Loading -> colors.otpBoxFocusedBorder
+                            isFocused && index == otp.length -> colors.otpBoxFocusedBorder
+                            else -> colors.otpBoxBorder
                         }
                         launch {
                             scaleAnims[index].snapTo(1f)
@@ -242,8 +254,7 @@ private fun OtpTextFieldContent(
             }
 
             OtpState.Success, OtpState.Error -> {
-                isResultAnimating = true
-                helperVisible = false
+                helperVisible = true
                 val targetColor = if (state == OtpState.Success) colors.success else errorColor
                 coroutineScope {
                     for (index in 0 until length) {
@@ -268,14 +279,11 @@ private fun OtpTextFieldContent(
                         }
                     }
                 }
-                helperVisible = true
-                delay(OtpAnimationDefaults.HELPER_FADE_DURATION_MS.toLong())
-                isResultAnimating = false
             }
         }
     }
 
-    val isInputLocked = isResultAnimating || (state != OtpState.Default && !helperVisible)
+    val isInputLocked = !enabled || state == OtpState.Loading || state == OtpState.Success
 
     Column(modifier = modifier) {
         textFieldContainer(isInputLocked) { overlay ->
@@ -298,10 +306,12 @@ private fun OtpTextFieldContent(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     for (index in 0 until length) {
-                        val isActive = state == OtpState.Default && isFocused && index == otp.length
+                        val isActive = state == OtpState.Loading ||
+                            (state == OtpState.Default && isFocused && index == otp.length)
                         val boxBorderColor = if (isInspectionMode) {
                             when (state) {
                                 OtpState.Default -> if (isActive) colors.otpBoxFocusedBorder else colors.otpBoxBorder
+                                OtpState.Loading -> colors.otpBoxFocusedBorder
                                 OtpState.Success -> colors.success
                                 OtpState.Error -> errorColor
                             }
@@ -324,32 +334,30 @@ private fun OtpTextFieldContent(
             }
         }
 
-        val showHelper = if (isInspectionMode) {
-            state != OtpState.Default
-        } else {
-            helperVisible && state != OtpState.Default
+        val resolvedHelperText = when (state) {
+            OtpState.Default, OtpState.Loading -> helperText.orEmpty()
+            OtpState.Success -> helperText ?: stringResource(R.string.otp_verified)
+            OtpState.Error -> helperText ?: stringResource(R.string.otp_incorrect)
+        }
+        val showHelper = resolvedHelperText.isNotEmpty() && when (state) {
+            OtpState.Default, OtpState.Loading -> true
+            OtpState.Success, OtpState.Error -> isInspectionMode || helperVisible
         }
         val helperAlpha by animateFloatAsState(
             targetValue = if (showHelper) 1f else 0f,
             animationSpec = tween(durationMillis = OtpAnimationDefaults.HELPER_FADE_DURATION_MS),
             label = "OtpHelperAlpha",
         )
-        val helperText = when (state) {
-            OtpState.Default -> ""
-            OtpState.Success -> stringResource(R.string.otp_verified)
-            OtpState.Error -> stringResource(R.string.otp_incorrect)
-        }
         val helperColor = when (state) {
-            OtpState.Default -> Color.Transparent
+            OtpState.Default, OtpState.Loading -> colors.authSubtitle
             OtpState.Success -> colors.success
             OtpState.Error -> errorColor
         }
 
         Text(
-            text = helperText,
+            text = resolvedHelperText,
             style = MaterialTheme.typography.bodySmall,
             color = helperColor,
-            maxLines = 1,
             modifier = Modifier
                 .padding(top = spacing.sm)
                 .graphicsLayer {
@@ -418,4 +426,3 @@ private fun OtpDigitBox(
         }
     }
 }
-

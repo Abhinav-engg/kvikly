@@ -43,6 +43,12 @@ interface AuthRepository {
 
     fun enterGuestMode()
 
+    suspend fun markLoginSkipped()
+
+    suspend fun clearLoginSkipped()
+
+    suspend fun isLoginSkipped(): Boolean
+
     suspend fun logoutRemote()
 
     suspend fun clearLocalAuthState()

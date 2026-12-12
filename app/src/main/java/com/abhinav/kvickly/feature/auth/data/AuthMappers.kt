@@ -41,7 +41,6 @@ internal fun UserDto.toDomainUser(): User? =
     mapDomainUser(
         id = id,
         phone = phone,
-        name = name,
         role = role,
         status = status,
     )
@@ -50,7 +49,6 @@ internal fun MeResponseDto.toDomainUser(): User? =
     mapDomainUser(
         id = null,
         phone = phone,
-        name = name,
         role = role,
         status = status,
     )
@@ -66,7 +64,6 @@ internal fun SessionUser.toDomainUser(): User =
     User(
         id = id,
         phone = phone,
-        name = name,
         role = role.toDomainRole(),
         status = status.toDomainStatus(),
     )
@@ -104,14 +101,14 @@ internal fun AppError.toAuthError(): AuthError =
         is AppError.Unknown -> AuthError.Unknown(detail = detail)
     }
 
-private fun SessionUserRole.toDomainRole(): UserRole =
+internal fun SessionUserRole.toDomainRole(): UserRole =
     when (this) {
         SessionUserRole.CUSTOMER -> UserRole.CUSTOMER
         SessionUserRole.WORKER -> UserRole.WORKER
         SessionUserRole.ADMIN -> UserRole.ADMIN
     }
 
-private fun SessionUserStatus.toDomainStatus(): UserStatus =
+internal fun SessionUserStatus.toDomainStatus(): UserStatus =
     when (this) {
         SessionUserStatus.PENDING_VERIFICATION -> UserStatus.PENDING_VERIFICATION
         SessionUserStatus.ACTIVE -> UserStatus.ACTIVE
@@ -121,7 +118,6 @@ private fun SessionUserStatus.toDomainStatus(): UserStatus =
 private fun mapDomainUser(
     id: String?,
     phone: String,
-    name: String?,
     role: String,
     status: String,
 ): User? {
@@ -131,7 +127,6 @@ private fun mapDomainUser(
     return User(
         id = id?.trim()?.takeIf { it.isNotEmpty() },
         phone = normalizedPhone,
-        name = name?.trim()?.takeIf { it.isNotEmpty() },
         role = domainRole,
         status = domainStatus,
     )

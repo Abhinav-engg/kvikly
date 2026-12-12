@@ -45,11 +45,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import com.abhinav.kvickly.R
+import com.abhinav.kvickly.core.designsystem.theme.DesignSystemConstants
 import com.abhinav.kvickly.core.designsystem.theme.kvicklyColors
 import com.abhinav.kvickly.core.designsystem.theme.spacing
-
-private const val DEFAULT_PHONE_MAX_LENGTH = 10
-private const val FOCUS_ANIMATION_DURATION_MS = 150
 
 @Composable
 fun PhoneNumberField(
@@ -59,7 +57,7 @@ fun PhoneNumberField(
     countryCode: String = stringResource(R.string.default_country_code),
     onCountryCodeClick: () -> Unit = {},
     placeholder: String = stringResource(R.string.phone_number_placeholder),
-    maxLength: Int = DEFAULT_PHONE_MAX_LENGTH,
+    maxLength: Int = DesignSystemConstants.DEFAULT_PHONE_MAX_LENGTH,
     enabled: Boolean = true,
     isError: Boolean = false,
     onDone: () -> Unit = {},
@@ -79,7 +77,7 @@ fun PhoneNumberField(
             isFocused -> colors.inputFocusedBorder
             else -> MaterialTheme.colorScheme.outline
         },
-        animationSpec = tween(durationMillis = FOCUS_ANIMATION_DURATION_MS),
+        animationSpec = tween(durationMillis = DesignSystemConstants.FOCUS_ANIMATION_DURATION_MS),
         label = "PhoneFieldBorderColor",
     )
     val borderWidth by animateDpAsState(
@@ -88,11 +86,15 @@ fun PhoneNumberField(
         } else {
             spacing.inputBorderWidth
         },
-        animationSpec = tween(durationMillis = FOCUS_ANIMATION_DURATION_MS),
+        animationSpec = tween(durationMillis = DesignSystemConstants.FOCUS_ANIMATION_DURATION_MS),
         label = "PhoneFieldBorderWidth",
     )
-    val normalizedNumber = remember(phoneNumber, maxLength) {
-        phoneNumber.filter { it in '0'..'9' }.take(maxLength)
+    val normalizedNumber = remember(phoneNumber, countryCode, maxLength) {
+        formatDisplayPhoneNumber(
+            raw = phoneNumber,
+            countryCode = countryCode,
+            maxLength = maxLength,
+        )
     }
 
     Row(
@@ -123,6 +125,7 @@ fun PhoneNumberField(
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.phoneCodeText,
                 maxLines = 1,
+                softWrap = false,
             )
             Spacer(modifier = Modifier.width(spacing.sm))
             Icon(
@@ -142,9 +145,8 @@ fun PhoneNumberField(
         BasicTextField(
             value = normalizedNumber,
             onValueChange = { updated ->
-                val filtered = updated.filter { it in '0'..'9' }.take(maxLength)
-                if (filtered != normalizedNumber) {
-                    onPhoneNumberChange(filtered)
+                if (updated != normalizedNumber) {
+                    onPhoneNumberChange(updated)
                 }
             },
             enabled = enabled,

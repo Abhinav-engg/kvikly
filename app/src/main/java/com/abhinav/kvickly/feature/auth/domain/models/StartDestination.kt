@@ -10,6 +10,8 @@ sealed interface StartDestination {
 
     data class OtpVerification(val pendingOtp: PendingOtp) : StartDestination
 
+    data object Guest : StartDestination
+
     data class PhoneEntry(
         val prefilledPhone: String? = null,
         val prefilledCountryCode: String? = null,

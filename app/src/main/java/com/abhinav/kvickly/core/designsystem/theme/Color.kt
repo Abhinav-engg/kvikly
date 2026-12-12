@@ -27,6 +27,10 @@ internal val Mint700 = Color(0xFF25AF91)
 internal val Mint800 = Color(0xFF1F6556)
 internal val Mint900 = Color(0xFF0F241F)
 
+internal val Amber50 = Color(0xFFFFF4E5)
+internal val Amber800 = Color(0xFF7A4B00)
+internal val Red50 = Color(0xFFFDECEC)
+internal val WarningAmber = Color(0xFFD97706)
 internal val ScreenTint = Color(0xFFEBFAF8)
 internal val Green600 = Color(0xFF11BF53)
 internal val Red900 = Color(0xFF850000)
@@ -83,6 +87,14 @@ data class KvicklyColors(
     val screenGradient: Brush,
     val buttonGradient: Brush,
     val authCircleColor: Color,
+    val offlineBannerBackground: Color,
+    val onOfflineBanner: Color,
+    val noticeBannerBackground: Color,
+    val onNoticeBanner: Color,
+    val errorBannerBackground: Color,
+    val warning: Color,
+    val roleCardSelectedBackground: Color,
+    val roleCardUnselectedBackground: Color,
 )
 
 val LightKvicklyColors = KvicklyColors(
@@ -103,6 +115,14 @@ val LightKvicklyColors = KvicklyColors(
     screenGradient = Brush.verticalGradient(listOf(ScreenTint, Color.White)),
     buttonGradient = Brush.verticalGradient(listOf(Mint500, Teal500)),
     authCircleColor = AuthCircleColor,
+    offlineBannerBackground = Amber50,
+    onOfflineBanner = Amber800,
+    noticeBannerBackground = Mint50,
+    onNoticeBanner = Mint800,
+    errorBannerBackground = Red50,
+    warning = WarningAmber,
+    roleCardSelectedBackground = Mint50,
+    roleCardUnselectedBackground = Color.White,
 )
 
 val DarkKvicklyColours: KvicklyColors = LightKvicklyColors

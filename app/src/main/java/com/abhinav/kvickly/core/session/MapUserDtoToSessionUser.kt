@@ -9,7 +9,6 @@ internal fun mapUserDtoToSessionUser(userDto: UserDto): SessionUser? {
     return SessionUser(
         id = userDto.id?.trim()?.takeIf { it.isNotEmpty() },
         phone = phone,
-        name = userDto.name?.trim()?.takeIf { it.isNotEmpty() },
         role = role,
         status = status,
     )

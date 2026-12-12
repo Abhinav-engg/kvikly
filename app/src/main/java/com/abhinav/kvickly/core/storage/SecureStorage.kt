@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.google.crypto.tink.Aead
 import java.io.IOException
 import java.security.GeneralSecurityException
 import java.security.ProviderException
@@ -16,10 +17,20 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 @Singleton
-class SecureStorage @Inject constructor(
-    @param:SecureAuthDataStore private val dataStore: DataStore<Preferences>,
-    private val tinkAeadProvider: TinkAeadProvider,
+class SecureStorage internal constructor(
+    private val dataStore: DataStore<Preferences>,
+    private val getAead: () -> Aead,
+    private val resetAead: () -> Aead,
 ) {
+    @Inject
+    constructor(
+        @SecureAuthDataStore dataStore: DataStore<Preferences>,
+        tinkAeadProvider: TinkAeadProvider,
+    ) : this(
+        dataStore = dataStore,
+        getAead = tinkAeadProvider::getAead,
+        resetAead = tinkAeadProvider::resetAead,
+    )
     private val mutex = Mutex()
     private val refreshTokenKey = stringPreferencesKey(StorageConstants.KEY_ENCRYPTED_REFRESH_TOKEN)
     private val associatedData = StorageConstants.KEY_ENCRYPTED_REFRESH_TOKEN.toByteArray(Charsets.UTF_8)
@@ -68,11 +79,11 @@ class SecureStorage @Inject constructor(
     private fun encryptWithRecovery(plaintext: String): ByteArray {
         val bytes = plaintext.toByteArray(Charsets.UTF_8)
         return try {
-            tinkAeadProvider.getAead().encrypt(bytes, associatedData)
+            getAead().encrypt(bytes, associatedData)
         } catch (exception: Exception) {
             when (exception) {
                 is GeneralSecurityException, is IOException, is ProviderException -> {
-                    tinkAeadProvider.resetAead().encrypt(bytes, associatedData)
+                    resetAead().encrypt(bytes, associatedData)
                 }
                 else -> throw exception
             }
@@ -82,7 +93,7 @@ class SecureStorage @Inject constructor(
     private fun decryptOrNull(encoded: String): String? =
         try {
             val ciphertext = Base64.getDecoder().decode(encoded)
-            tinkAeadProvider.getAead()
+            getAead()
                 .decrypt(ciphertext, associatedData)
                 .toString(Charsets.UTF_8)
         } catch (exception: Exception) {

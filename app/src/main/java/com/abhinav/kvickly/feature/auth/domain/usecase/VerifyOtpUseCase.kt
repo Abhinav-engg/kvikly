@@ -88,12 +88,14 @@ class VerifyOtpUseCase @Inject constructor(
         return when (val restored = authRepository.restoreSession()) {
             is RestoredSession.Authenticated -> {
                 authRepository.clearPendingOtp()
+                authRepository.clearLoginSkipped()
                 AuthResult.Success(buildVerifiedSession(restored.session, expectedRole))
             }
             is RestoredSession.Blocked -> {
                 authRepository.clearPendingOtp()
                 val blockedUser = restored.user
                 if (restored.reason == AccountBlockReason.PENDING_VERIFICATION && blockedUser != null) {
+                    authRepository.clearLoginSkipped()
                     val session = Session(
                         user = blockedUser,
                         refreshExpiresAtMillis = AuthConstants.ZERO_MILLIS,

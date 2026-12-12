@@ -19,7 +19,6 @@ internal fun readStoredSession(preferences: Preferences): StoredSession? {
     val user = SessionUser(
         id = preferences[SessionPreferenceKeys.USER_ID]?.trim()?.takeIf { it.isNotEmpty() },
         phone = phone,
-        name = preferences[SessionPreferenceKeys.USER_NAME]?.trim()?.takeIf { it.isNotEmpty() },
         role = role,
         status = status,
     )
