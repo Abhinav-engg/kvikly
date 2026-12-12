@@ -79,4 +79,20 @@
     <string name="support_email_subject">Kvickly Account Support</string>
     <string name="support_email_unavailable">Email app not found. Reach us at %1$s.</string>
     <string name="logout_action">Log out</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_got_you">got you!</string>
+    <string name="onboarding_previous_content_description">Previous onboarding page</string>
+    <string name="onboarding_next_content_description">Next onboarding page</string>
+    <string name="onboarding_page_state_description">Page %1$d of %2$d</string>
+    <string name="onboarding_dot_content_description">Page %1$d</string>
+    <string name="onboarding_plumbing_description">Get professional plumbing near you</string>
+    <string name="onboarding_repair_description">Get professional repair services near you</string>
+    <string name="onboarding_cleaning_description">Get professional cleaning near you</string>
+    <string name="onboarding_salon_description">Get professional salon services near you</string>
+    <string name="onboarding_general_description">Get everything you need in at home</string>
+    <string name="onboarding_plumbing_illustration_description">Plumbing illustration: A little leak? Let\'s get that fixed!</string>
+    <string name="onboarding_repair_illustration_description">Repair services illustration: Let\'s bring back the cool breeze!</string>
+    <string name="onboarding_cleaning_illustration_description">Cleaning illustration: Time to turn this mess into magic!</string>
+    <string name="onboarding_salon_illustration_description">Salon services illustration: Let\'s bring the salon experience home!</string>
+    <string name="onboarding_general_illustration_description">Home care illustration: Let\'s make home care effortless!</string>
 </resources>

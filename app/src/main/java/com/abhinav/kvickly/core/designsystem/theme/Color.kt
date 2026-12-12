@@ -45,6 +45,12 @@ internal val OtpFocusedTeal = Color(0xFF3AC7C2)
 internal val AuthSubtitleGray = Color(0xFF434343)
 internal val PhoneCodeGray = Color(0xFF3C3C3C)
 internal val TextLinkGray = Color(0xFF4E4E4E)
+internal val OnboardingGotYouGreen = Color(0xFF00765D)
+internal val OnboardingTextDark = Color(0xFF424242)
+internal val OnboardingBorderStart = Color(0xFF21746F)
+internal val OnboardingBorderEnd = Color(0xFF33C5C0)
+internal val OnboardingArrowStart = Color(0xFF89E8D4)
+internal val OnboardingArrowEnd = Color(0xFF33C4BF)
 
 val LightColorScheme: ColorScheme = lightColorScheme(
     primary = Teal500,
@@ -95,6 +101,14 @@ data class KvicklyColors(
     val warning: Color,
     val roleCardSelectedBackground: Color,
     val roleCardUnselectedBackground: Color,
+    val onboardingHeadlineAccent: Color,
+    val onboardingBodyText: Color,
+    val onboardingArrowIcon: Color,
+    val onboardingGetStartedBackground: Color,
+    val onboardingGetStartedBorderGradient: Brush,
+    val onboardingArrowGradient: Brush,
+    val onboardingDotActive: Color,
+    val onboardingDotInactive: Color,
 )
 
 val LightKvicklyColors = KvicklyColors(
@@ -123,6 +137,18 @@ val LightKvicklyColors = KvicklyColors(
     warning = WarningAmber,
     roleCardSelectedBackground = Mint50,
     roleCardUnselectedBackground = Color.White,
+    onboardingHeadlineAccent = OnboardingGotYouGreen,
+    onboardingBodyText = OnboardingTextDark,
+    onboardingArrowIcon = Color.White,
+    onboardingGetStartedBackground = Color.White,
+    onboardingGetStartedBorderGradient = Brush.horizontalGradient(
+        listOf(OnboardingBorderStart, OnboardingBorderEnd),
+    ),
+    onboardingArrowGradient = Brush.verticalGradient(
+        listOf(OnboardingArrowStart, OnboardingArrowEnd),
+    ),
+    onboardingDotActive = Teal500,
+    onboardingDotInactive = Mint200,
 )
 
 val DarkKvicklyColours: KvicklyColors = LightKvicklyColors

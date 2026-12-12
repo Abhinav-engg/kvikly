@@ -9,7 +9,7 @@ internal fun mapAppStartToRoute(startDestination: AppStartDestination): AppRoute
         AppStartDestination.Guest -> AppRoute.Home
         is AppStartDestination.PhoneEntry -> {
             if (startDestination.prefilledPhone == null && startDestination.noticeMessage == null) {
-                AppRoute.RoleSelection()
+                AppRoute.Onboarding
             } else {
                 AppRoute.PhoneAuth(
                     roleName = startDestination.prefilledRole?.name,

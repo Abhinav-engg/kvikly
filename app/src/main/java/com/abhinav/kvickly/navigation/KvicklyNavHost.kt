@@ -35,6 +35,7 @@ import com.abhinav.kvickly.feature.auth.domain.models.UserRole
 import com.abhinav.kvickly.feature.auth.presentation.AppStartDestination
 import com.abhinav.kvickly.feature.auth.presentation.UiText
 import com.abhinav.kvickly.feature.home.HomeScreen
+import com.abhinav.kvickly.feature.onboarding.presentation.OnboardingScreen
 import com.abhinav.kvickly.feature.profile.ProfileScreen
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
@@ -76,6 +77,18 @@ fun KvicklyNavHost(
             predictivePopEnterTransition = { navPopEnterTransition() },
             predictivePopExitTransition = { navPopExitTransition() },
         ) {
+            composable<AppRoute.Onboarding> { backStackEntry ->
+                OnboardingScreen(
+                    onGetStartedClick = {
+                        if (backStackEntry.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
+                            navController.navigate(AppRoute.RoleSelection()) {
+                                launchSingleTop = true
+                            }
+                        }
+                    },
+                )
+            }
+
             composable<AppRoute.RoleSelection> { backStackEntry ->
                 val route = backStackEntry.toRoute<AppRoute.RoleSelection>()
                 RoleSelectionScreen(
@@ -180,7 +193,7 @@ fun KvicklyNavHost(
                 AccountStatusScreen(
                     blockReason = reason,
                     onLoggedOut = {
-                        navController.navigateClearingBackStack(AppRoute.RoleSelection())
+                        navController.navigateClearingBackStack(mapLogoutToRoute())
                     },
                     onStatusResolved = { destination ->
                         navController.navigateClearingBackStack(mapPostLoginToRoute(destination))
@@ -215,7 +228,7 @@ fun KvicklyNavHost(
                         }
                     },
                     onLoggedOut = {
-                        navController.navigateClearingBackStack(AppRoute.RoleSelection())
+                        navController.navigateClearingBackStack(mapLogoutToRoute())
                     },
                 )
             }

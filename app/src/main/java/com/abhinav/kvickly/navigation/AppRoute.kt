@@ -5,6 +5,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 sealed interface AppRoute {
     @Serializable
+    data object Onboarding : AppRoute
+
+    @Serializable
     data class RoleSelection(
         val isPostLogin: Boolean = false,
         val fromGuestProfile: Boolean = false,

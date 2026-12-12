@@ -22,9 +22,9 @@ class MapRoutesTest {
     )
 
     @Test
-    fun mapsFreshPhoneEntryToRoleSelection() {
+    fun mapsFreshPhoneEntryToOnboarding() {
         val route = mapAppStartToRoute(AppStartDestination.PhoneEntry())
-        assertEquals(AppRoute.RoleSelection(), route)
+        assertEquals(AppRoute.Onboarding, route)
     }
 
     @Test
