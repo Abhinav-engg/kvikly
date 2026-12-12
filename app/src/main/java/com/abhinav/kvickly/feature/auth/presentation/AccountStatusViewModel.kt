@@ -94,6 +94,14 @@ class AccountStatusViewModel @Inject constructor(
         }
     }
 
+    fun onContactSupportClick() {
+        if (_uiState.value.isBusy || !debouncer.canTrigger()) return
+        _uiState.update { it.copy(feedbackMessage = null) }
+        viewModelScope.launch {
+            _events.send(AccountStatusEvent.OpenSupportEmail)
+        }
+    }
+
     fun onSupportUnavailable() {
         _uiState.update {
             it.copy(

@@ -65,6 +65,11 @@ fun AccountStatusScreen(
             viewModel.events.collect { event ->
                 when (event) {
                     AccountStatusEvent.NavigateToAuth -> currentOnLoggedOut()
+                    AccountStatusEvent.OpenSupportEmail -> {
+                        if (!openSupportEmail(context, supportSubject)) {
+                            viewModel.onSupportUnavailable()
+                        }
+                    }
                     is AccountStatusEvent.NavigateAfterStatusRefresh ->
                         currentOnStatusResolved(event.destination)
                 }
@@ -73,11 +78,6 @@ fun AccountStatusScreen(
     }
 
     val isSuspended = uiState.reason == AccountBlockReason.SUSPENDED
-    val launchSupport: () -> Unit = {
-        if (!uiState.isBusy && !openSupportEmail(context, supportSubject)) {
-            viewModel.onSupportUnavailable()
-        }
-    }
 
     AuthScreenScaffold(modifier = modifier) {
         if (uiState.isOffline) {
@@ -104,7 +104,7 @@ fun AccountStatusScreen(
         if (isSuspended) {
             KvicklyButton(
                 text = stringResource(R.string.contact_support_action),
-                onClick = launchSupport,
+                onClick = viewModel::onContactSupportClick,
                 enabled = !uiState.isBusy,
             )
         } else {
@@ -145,9 +145,11 @@ fun AccountStatusScreen(
             Spacer(modifier = Modifier.height(spacing.xl))
             KvicklyTextLink(
                 text = stringResource(R.string.contact_support_action),
-                onClick = launchSupport,
+                onClick = viewModel::onContactSupportClick,
                 enabled = !uiState.isBusy,
-                modifier = Modifier.align(Alignment.End),
+                modifier = Modifier
+                    .align(Alignment.End)
+                    .padding(vertical = spacing.xs),
             )
         }
     }
