@@ -20,6 +20,7 @@ internal object NetworkConstants {
     const val VERIFY_OTP_PATH = "auth/otp/verify"
     const val REFRESH_TOKEN_PATH = "auth/refresh"
     const val LOGOUT_PATH = "auth/logout"
+    const val LOGOUT_ALL_PATH = "auth/logout-all"
     const val ME_PATH = "api/v1/me"
     const val OTP_PATH_PREFIX = "/auth/otp/"
     const val ROOT_PATH = "/"

@@ -51,5 +51,7 @@ interface AuthRepository {
 
     suspend fun logoutRemote()
 
+    suspend fun logoutAllRemote(): AuthResult<Unit>
+
     suspend fun clearLocalAuthState()
 }

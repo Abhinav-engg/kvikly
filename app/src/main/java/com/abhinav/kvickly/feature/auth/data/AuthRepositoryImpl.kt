@@ -194,6 +194,13 @@ class AuthRepositoryImpl internal constructor(
         safeApiCall(apiErrorParser) { logoutAuthApi.logout() }
     }
 
+    override suspend fun logoutAllRemote(): AuthResult<Unit> =
+        when (val result = safeApiCall(apiErrorParser) { authApi.logoutAll() }) {
+            is ApiResult.Success -> AuthResult.Success(Unit)
+            is ApiResult.NetworkError -> AuthResult.Failure(AuthError.Network(isTimeout = result.isTimeout))
+            is ApiResult.ApiError -> AuthResult.Failure(result.error.toAuthError())
+        }
+
     override suspend fun clearLocalAuthState() {
         sessionManager.logout()
         sessionStore.setLoginSkipped(false)

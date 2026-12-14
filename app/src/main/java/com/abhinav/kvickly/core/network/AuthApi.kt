@@ -18,4 +18,7 @@ interface AuthApi {
 
     @POST(NetworkConstants.LOGOUT_PATH)
     suspend fun logout()
+
+    @POST(NetworkConstants.LOGOUT_ALL_PATH)
+    suspend fun logoutAll()
 }
