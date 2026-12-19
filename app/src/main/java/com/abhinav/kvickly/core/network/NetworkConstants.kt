@@ -22,6 +22,9 @@ internal object NetworkConstants {
     const val LOGOUT_PATH = "auth/logout"
     const val LOGOUT_ALL_PATH = "auth/logout-all"
     const val ME_PATH = "api/v1/me"
+    const val ME_NAME_PATH = "api/v1/me/name"
+    const val WORKER_PROFILE_PATH = "api/v1/worker/profile"
+    const val WORKER_PROFILE_PICTURE_PATH = "api/v1/worker/profile/profile-picture"
     const val OTP_PATH_PREFIX = "/auth/otp/"
     const val ROOT_PATH = "/"
 
@@ -53,6 +56,7 @@ internal object NetworkConstants {
     const val HTTP_FORBIDDEN = 403
     const val HTTP_NOT_FOUND = 404
     const val HTTP_CONFLICT = 409
+    const val HTTP_UNPROCESSABLE_ENTITY = 422
     const val HTTP_TOO_MANY_REQUESTS = 429
     const val HTTP_SERVER_ERROR_MIN = 500
     const val HTTP_SERVER_ERROR_MAX = 599
@@ -68,4 +72,14 @@ internal object NetworkConstants {
     const val ERROR_REFRESH_TOKEN_CONFLICT = "REFRESH_TOKEN_CONFLICT"
     const val ERROR_USER_NOT_FOUND = "USER_NOT_FOUND"
     const val ERROR_ROLE_MISMATCH = "ROLE_MISMATCH"
+    const val ERROR_WORKER_PROFILE_NOT_FOUND = "WORKER_PROFILE_NOT_FOUND"
+    const val ERROR_WORKER_NOT_FOUND = "WORKER_NOT_FOUND"
+    const val ERROR_PROFILE_CREATION_NOT_ALLOWED = "PROFILE_CREATION_NOT_ALLOWED"
+    const val ERROR_USER_ALREADY_EXISTS = "USER_ALREADY_EXISTS"
+    const val ERROR_WORKER_ACCOUNT_REQUIRED = "WORKER_ACCOUNT_REQUIRED"
+    const val ERROR_EMPTY_FILE = "EMPTY_FILE"
+    const val ERROR_FILE_TOO_LARGE = "FILE_TOO_LARGE"
+    const val ERROR_INVALID_FILE_TYPE = "INVALID_FILE_TYPE"
+    const val ERROR_STORAGE_ERROR = "STORAGE_ERROR"
+    const val ERROR_FILE_READ_ERROR = "FILE_READ_ERROR"
 }

@@ -41,6 +41,47 @@ sealed interface AppError {
         val detail: String? = null,
     ) : AppError
 
+    data class WorkerProfileNotFound(
+        val detail: String? = null,
+    ) : AppError
+
+    data class ProfileCreationNotAllowed(
+        val detail: String? = null,
+    ) : AppError
+
+    data class UserAlreadyExists(
+        val detail: String? = null,
+    ) : AppError
+
+    data class WorkerAccountRequired(
+        val detail: String? = null,
+    ) : AppError
+
+    data class EmptyFile(
+        val detail: String? = null,
+    ) : AppError
+
+    data class FileTooLarge(
+        val detail: String? = null,
+    ) : AppError
+
+    data class InvalidFileType(
+        val detail: String? = null,
+    ) : AppError
+
+    data class StorageError(
+        val detail: String? = null,
+    ) : AppError
+
+    data class FileReadError(
+        val detail: String? = null,
+    ) : AppError
+
+    data class Conflict(
+        val code: String? = null,
+        val detail: String? = null,
+    ) : AppError
+
     data class Unauthorized(
         val code: String? = null,
         val detail: String? = null,
@@ -54,6 +95,7 @@ sealed interface AppError {
     data class BadRequest(
         val code: String? = null,
         val detail: String? = null,
+        val fieldErrors: Map<String, String> = emptyMap(),
     ) : AppError
 
     data class ServerError(

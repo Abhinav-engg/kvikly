@@ -13,4 +13,6 @@ data class ErrorDto(
     val retryAfter: Long? = null,
     val retryAfterSeconds: Long? = null,
     val attemptsRemaining: Int? = null,
+    val errors: Map<String, String>? = null,
+    val fieldErrors: Map<String, String>? = null,
 )

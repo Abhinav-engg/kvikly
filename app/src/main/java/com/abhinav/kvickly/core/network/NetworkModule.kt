@@ -110,4 +110,10 @@ object NetworkModule {
     fun provideUserApi(
         retrofit: Retrofit,
     ): UserApi = retrofit.create(UserApi::class.java)
+
+    @Provides
+    @Singleton
+    fun provideWorkerApi(
+        retrofit: Retrofit,
+    ): WorkerApi = retrofit.create(WorkerApi::class.java)
 }

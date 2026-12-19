@@ -41,6 +41,7 @@ internal fun UserDto.toDomainUser(): User? =
     mapDomainUser(
         id = id,
         phone = phone,
+        name = name,
         role = role,
         status = status,
     )
@@ -49,6 +50,7 @@ internal fun MeResponseDto.toDomainUser(): User? =
     mapDomainUser(
         id = null,
         phone = phone,
+        name = name,
         role = role,
         status = status,
     )
@@ -64,6 +66,7 @@ internal fun SessionUser.toDomainUser(): User =
     User(
         id = id,
         phone = phone,
+        name = name,
         role = role.toDomainRole(),
         status = status.toDomainStatus(),
     )
@@ -94,6 +97,16 @@ internal fun AppError.toAuthError(): AuthError =
         is AppError.SessionExpired -> AuthError.SessionExpired(detail = detail)
         is AppError.TokenConflict -> AuthError.Server(detail = detail)
         is AppError.UserNotFound -> AuthError.UserNotFound(detail = detail)
+        is AppError.WorkerProfileNotFound -> AuthError.Unknown(detail = detail)
+        is AppError.ProfileCreationNotAllowed -> AuthError.Forbidden(detail = detail)
+        is AppError.UserAlreadyExists -> AuthError.BadRequest(detail = detail)
+        is AppError.WorkerAccountRequired -> AuthError.Forbidden(detail = detail)
+        is AppError.EmptyFile -> AuthError.BadRequest(detail = detail)
+        is AppError.FileTooLarge -> AuthError.BadRequest(detail = detail)
+        is AppError.InvalidFileType -> AuthError.BadRequest(detail = detail)
+        is AppError.StorageError -> AuthError.Server(detail = detail)
+        is AppError.FileReadError -> AuthError.Server(detail = detail)
+        is AppError.Conflict -> AuthError.BadRequest(detail = detail)
         is AppError.Unauthorized -> AuthError.Unauthorized(detail = detail)
         is AppError.Forbidden -> AuthError.Forbidden(detail = detail)
         is AppError.BadRequest -> AuthError.BadRequest(detail = detail)
@@ -118,6 +131,7 @@ internal fun SessionUserStatus.toDomainStatus(): UserStatus =
 private fun mapDomainUser(
     id: String?,
     phone: String,
+    name: String?,
     role: String,
     status: String,
 ): User? {
@@ -127,6 +141,7 @@ private fun mapDomainUser(
     return User(
         id = id?.trim()?.takeIf { it.isNotEmpty() },
         phone = normalizedPhone,
+        name = name?.trim()?.takeIf { it.isNotEmpty() },
         role = domainRole,
         status = domainStatus,
     )

@@ -1,0 +1,76 @@
+package com.abhinav.kvickly.feature.worker
+
+internal object WorkerConstants {
+    const val MIN_AGE_YEARS = 18
+    const val MAX_NAME_LENGTH = 128
+    const val MAX_EMAIL_LENGTH = 254
+    const val MAX_BIO_LENGTH = 500
+    const val MAX_ADDRESS_LENGTH = 200
+    const val MAX_REGION_LENGTH = 100
+    const val MAX_SERVICE_AREA_LENGTH = 200
+    const val PINCODE_LENGTH = 6
+    const val MOBILE_LENGTH = 10
+
+    const val NAME_REGEX_PATTERN = "^[\\p{L}\\p{M}]+(?:[ '\\u2019-][\\p{L}\\p{M}]+)*$"
+    const val SIMPLE_NAME_REGEX_PATTERN = "^[\\p{L}\\p{M}]+$"
+    const val PINCODE_REGEX_PATTERN = "^[1-9]\\d{5}$"
+    const val EMAIL_REGEX_PATTERN = "^[A-Za-z0-9._%+\\-]+@[A-Za-z0-9.\\-]+\\.[A-Za-z]{2,}$"
+
+    const val MULTIPART_FILE_PART_NAME = "file"
+    const val MAX_PROFILE_PICTURE_BYTES = 2L * 1024L * 1024L
+    const val MAX_PROFILE_PICTURE_DIMENSION = 1024
+    const val INITIAL_COMPRESSION_QUALITY = 90
+    const val MIN_COMPRESSION_QUALITY = 30
+    const val COMPRESSION_QUALITY_STEP = 10
+    const val PROFILE_PICTURE_FILE_NAME_JPEG = "profile.jpg"
+    const val PROFILE_PICTURE_FILE_NAME_PNG = "profile.png"
+    const val PROFILE_PICTURE_FILE_NAME_WEBP = "profile.webp"
+    const val MIME_JPEG = "image/jpeg"
+    const val MIME_PNG = "image/png"
+    const val MIME_WEBP = "image/webp"
+
+    val ALLOWED_IMAGE_MIME_TYPES = setOf(
+        MIME_JPEG,
+        MIME_PNG,
+        MIME_WEBP,
+    )
+
+    const val FIELD_NAME = "name"
+    const val FIELD_GENDER = "gender"
+    const val FIELD_DATE_OF_BIRTH = "dateOfBirth"
+    const val FIELD_ALTERNATE_MOBILE = "alternateMobileNumber"
+    const val FIELD_EMAIL = "emailId"
+    const val FIELD_BIO = "bio"
+    const val FIELD_ADDRESS = "address"
+    const val FIELD_PINCODE = "pincode"
+    const val FIELD_STATE = "state"
+    const val FIELD_CITY = "city"
+    const val FIELD_SERVICE_AREA = "serviceArea"
+    const val FIELD_PROFILE_PICTURE = "file"
+
+    const val STATUS_NOT_STARTED = "NOT_STARTED"
+    const val STATUS_PROFILE_COMPLETED = "PROFILE_COMPLETED"
+    const val STATUS_PENDING = "PENDING"
+    const val STATUS_PENDING_VERIFICATION = "PENDING_VERIFICATION"
+    const val STATUS_TRAINING = "TRAINING"
+    const val STATUS_ASSESSMENT = "ASSESSMENT"
+    const val STATUS_VERIFIED = "VERIFIED"
+    const val STATUS_REJECTED = "REJECTED"
+
+    const val KEY_STEP = "worker_onboarding_step"
+    const val KEY_NAME = "worker_onboarding_name"
+    const val KEY_GENDER = "worker_onboarding_gender"
+    const val KEY_DOB = "worker_onboarding_dob"
+    const val KEY_ALTERNATE_MOBILE = "worker_onboarding_alternate_mobile"
+    const val KEY_EMAIL = "worker_onboarding_email"
+    const val KEY_BIO = "worker_onboarding_bio"
+    const val KEY_ADDRESS = "worker_onboarding_address"
+    const val KEY_PINCODE = "worker_onboarding_pincode"
+    const val KEY_STATE = "worker_onboarding_state"
+    const val KEY_CITY = "worker_onboarding_city"
+    const val KEY_SERVICE_AREA = "worker_onboarding_service_area"
+    const val KEY_PHOTO_URI = "worker_onboarding_photo_uri"
+    const val KEY_UPLOADED_PHOTO_URL = "worker_onboarding_uploaded_photo_url"
+    const val KEY_UPLOADED_PHOTO_URI = "worker_onboarding_uploaded_photo_uri"
+    const val STATE_STOP_TIMEOUT_MILLIS = 5_000L
+}
