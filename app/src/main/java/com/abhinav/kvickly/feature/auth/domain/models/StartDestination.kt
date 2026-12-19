@@ -3,6 +3,10 @@ package com.abhinav.kvickly.feature.auth.domain.models
 sealed interface StartDestination {
     data class Authenticated(val user: User) : StartDestination
 
+    data class WorkerOnboarding(val user: User) : StartDestination
+
+    data class WorkerVerificationStatus(val user: User) : StartDestination
+
     data class Blocked(
         val reason: AccountBlockReason,
         val user: User? = null,

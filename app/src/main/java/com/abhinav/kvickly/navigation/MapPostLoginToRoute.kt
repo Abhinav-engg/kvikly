@@ -9,6 +9,8 @@ internal fun mapPostLoginToRoute(destination: PostLoginDestination): AppRoute =
             AppRoute.AccountStatus(status = AccountBlockReason.SUSPENDED.name)
         is PostLoginDestination.WorkerPending ->
             AppRoute.AccountStatus(status = AccountBlockReason.PENDING_VERIFICATION.name)
+        is PostLoginDestination.WorkerOnboarding -> AppRoute.WorkerOnboarding
+        is PostLoginDestination.WorkerVerificationStatus -> AppRoute.WorkerVerificationStatus
         is PostLoginDestination.RoleSelection ->
             AppRoute.RoleSelection(isPostLogin = true)
         is PostLoginDestination.Home -> AppRoute.Home

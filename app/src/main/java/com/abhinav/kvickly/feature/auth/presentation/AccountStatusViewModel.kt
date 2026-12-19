@@ -9,7 +9,10 @@ import com.abhinav.kvickly.feature.auth.domain.AuthRepository
 import com.abhinav.kvickly.feature.auth.domain.models.AccountBlockReason
 import com.abhinav.kvickly.feature.auth.domain.models.AuthError
 import com.abhinav.kvickly.feature.auth.domain.models.AuthResult
+import com.abhinav.kvickly.feature.auth.domain.models.UserRole
+import com.abhinav.kvickly.feature.auth.domain.models.UserStatus
 import com.abhinav.kvickly.feature.auth.domain.usecase.LogoutUseCase
+import com.abhinav.kvickly.feature.worker.domain.usecase.ResolveWorkerDestinationUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
@@ -25,6 +28,7 @@ import kotlinx.coroutines.launch
 class AccountStatusViewModel @Inject constructor(
     private val logoutUseCase: LogoutUseCase,
     private val authRepository: AuthRepository,
+    private val resolveWorkerDestinationUseCase: ResolveWorkerDestinationUseCase,
     private val connectivityObserver: ConnectivityObserver,
 ) : ViewModel() {
     private val _uiState = MutableStateFlow(
@@ -58,7 +62,14 @@ class AccountStatusViewModel @Inject constructor(
         viewModelScope.launch {
             when (val result = authRepository.refreshSession()) {
                 is AuthResult.Success -> {
-                    when (val destination = PostLoginRouter.route(result.data.user)) {
+                    val user = result.data.user
+                    val destination = if (user.role == UserRole.WORKER && user.status != UserStatus.SUSPENDED) {
+                        val workerDestination = resolveWorkerDestinationUseCase(user)
+                        PostLoginRouter.routeForWorker(user, workerDestination)
+                    } else {
+                        PostLoginRouter.route(user)
+                    }
+                    when (destination) {
                         is PostLoginDestination.WorkerPending -> _uiState.update {
                             it.copy(
                                 isCheckingStatus = false,

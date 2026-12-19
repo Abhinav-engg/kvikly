@@ -70,4 +70,17 @@ class SessionStore @Inject constructor(
 
     suspend fun isLoginSkipped(): Boolean =
         dataStore.readPreferencesSafe()[SessionPreferenceKeys.SKIPPED_LOGIN] == true
+
+    suspend fun setWorkerHasProfile(hasProfile: Boolean?) {
+        dataStore.edit { preferences ->
+            if (hasProfile == null) {
+                preferences.remove(SessionPreferenceKeys.WORKER_HAS_PROFILE)
+            } else {
+                preferences[SessionPreferenceKeys.WORKER_HAS_PROFILE] = hasProfile
+            }
+        }
+    }
+
+    suspend fun getWorkerHasProfile(): Boolean? =
+        dataStore.readPreferencesSafe()[SessionPreferenceKeys.WORKER_HAS_PROFILE]
 }

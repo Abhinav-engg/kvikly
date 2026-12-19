@@ -13,4 +13,5 @@ internal object SessionPreferenceKeys {
     val REFRESH_EXPIRES_AT_MILLIS = longPreferencesKey(SessionConstants.KEY_REFRESH_EXPIRES_AT_MILLIS)
     val SESSION_EXPIRES_AT_MILLIS = longPreferencesKey(SessionConstants.KEY_SESSION_EXPIRES_AT_MILLIS)
     val SKIPPED_LOGIN = booleanPreferencesKey(SessionConstants.KEY_SKIPPED_LOGIN)
+    val WORKER_HAS_PROFILE = booleanPreferencesKey(SessionConstants.KEY_WORKER_HAS_PROFILE)
 }

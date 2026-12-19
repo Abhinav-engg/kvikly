@@ -11,8 +11,11 @@ import com.abhinav.kvickly.feature.auth.domain.OtpTimerCalculator
 import com.abhinav.kvickly.feature.auth.domain.models.AuthError
 import com.abhinav.kvickly.feature.auth.domain.models.AuthResult
 import com.abhinav.kvickly.feature.auth.domain.models.PendingOtp
+import com.abhinav.kvickly.feature.auth.domain.models.UserRole
+import com.abhinav.kvickly.feature.auth.domain.models.UserStatus
 import com.abhinav.kvickly.feature.auth.domain.usecase.ResendOtpUseCase
 import com.abhinav.kvickly.feature.auth.domain.usecase.VerifyOtpUseCase
+import com.abhinav.kvickly.feature.worker.domain.usecase.ResolveWorkerDestinationUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
@@ -32,6 +35,7 @@ class OtpViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val verifyOtpUseCase: VerifyOtpUseCase,
     private val resendOtpUseCase: ResendOtpUseCase,
+    private val resolveWorkerDestinationUseCase: ResolveWorkerDestinationUseCase,
     private val serverClock: ServerClock,
     private val connectivityObserver: ConnectivityObserver,
 ) : ViewModel() {
@@ -273,6 +277,13 @@ class OtpViewModel @Inject constructor(
                 is AuthResult.Success -> {
                     hasCompletedFlow = true
                     lastFailedCode = null
+                    val user = result.data.session.user
+                    val destination = if (user.role == UserRole.WORKER && user.status != UserStatus.SUSPENDED) {
+                        val workerDestination = resolveWorkerDestinationUseCase(user)
+                        PostLoginRouter.routeForWorker(user, workerDestination, result.data.roleMismatch)
+                    } else {
+                        PostLoginRouter.route(result.data)
+                    }
                     _uiState.update {
                         it.copy(
                             isVerifying = false,
@@ -281,7 +292,6 @@ class OtpViewModel @Inject constructor(
                             errorMessage = null,
                         )
                     }
-                    val destination = PostLoginRouter.route(result.data)
                     val mismatchMessage = result.data.roleMismatch?.let(AuthErrorMessages::fromRoleMismatch)
                     _events.send(OtpEvent.NavigateAfterLogin(destination, mismatchMessage))
                 }

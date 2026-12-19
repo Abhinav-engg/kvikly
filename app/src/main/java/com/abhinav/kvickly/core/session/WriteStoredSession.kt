@@ -6,6 +6,7 @@ internal fun writeStoredSession(
     preferences: MutablePreferences,
     session: StoredSession,
 ) {
+    val preservedWorkerHasProfile = preferences[SessionPreferenceKeys.WORKER_HAS_PROFILE]
     preferences.clear()
     session.user.id
         ?.trim()
@@ -20,4 +21,7 @@ internal fun writeStoredSession(
     preferences[SessionPreferenceKeys.USER_STATUS] = session.user.status.name
     preferences[SessionPreferenceKeys.REFRESH_EXPIRES_AT_MILLIS] = session.refreshExpiresAtMillis
     preferences[SessionPreferenceKeys.SESSION_EXPIRES_AT_MILLIS] = session.sessionExpiresAtMillis
+    if (preservedWorkerHasProfile != null) {
+        preferences[SessionPreferenceKeys.WORKER_HAS_PROFILE] = preservedWorkerHasProfile
+    }
 }

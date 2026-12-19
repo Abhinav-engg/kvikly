@@ -35,4 +35,13 @@ sealed interface AppRoute {
 
     @Serializable
     data object Profile : AppRoute
+
+    @Serializable
+    data object WorkerOnboarding : AppRoute
+
+    @Serializable
+    data object WorkerVerificationStatus : AppRoute
+
+    @Serializable
+    data object LanguageSelection : AppRoute
 }

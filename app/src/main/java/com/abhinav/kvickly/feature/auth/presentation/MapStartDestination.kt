@@ -7,6 +7,10 @@ internal fun mapStartDestination(startDestination: StartDestination): AppStartDe
     when (startDestination) {
         is StartDestination.Authenticated ->
             AppStartDestination.PostLogin(PostLoginRouter.route(startDestination.user))
+        is StartDestination.WorkerOnboarding ->
+            AppStartDestination.PostLogin(PostLoginDestination.WorkerOnboarding(startDestination.user))
+        is StartDestination.WorkerVerificationStatus ->
+            AppStartDestination.PostLogin(PostLoginDestination.WorkerVerificationStatus(startDestination.user))
         is StartDestination.Blocked ->
             AppStartDestination.PostLogin(PostLoginRouter.route(startDestination.reason, startDestination.user))
         is StartDestination.OtpVerification -> AppStartDestination.OtpVerification
