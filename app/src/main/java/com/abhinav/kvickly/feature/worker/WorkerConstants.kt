@@ -22,6 +22,16 @@ internal object WorkerConstants {
     const val INITIAL_COMPRESSION_QUALITY = 90
     const val MIN_COMPRESSION_QUALITY = 30
     const val COMPRESSION_QUALITY_STEP = 10
+    const val PNG_COMPRESSION_QUALITY = 100
+    const val ZERO_BYTES = 0L
+    const val MIN_DIMENSION = 0
+    const val MIN_SAMPLE_SIZE = 1
+    const val SAMPLE_SIZE_FACTOR = 2
+    const val ROTATE_90 = 90f
+    const val ROTATE_180 = 180f
+    const val ROTATE_270 = 270f
+    const val FLIP_SCALE = -1f
+    const val NORMAL_SCALE = 1f
     const val PROFILE_PICTURE_FILE_NAME_JPEG = "profile.jpg"
     const val PROFILE_PICTURE_FILE_NAME_PNG = "profile.png"
     const val PROFILE_PICTURE_FILE_NAME_WEBP = "profile.webp"
