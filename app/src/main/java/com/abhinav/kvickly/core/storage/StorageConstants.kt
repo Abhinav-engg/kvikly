@@ -5,6 +5,7 @@ internal object StorageConstants {
     const val PENDING_OTP_DATASTORE_NAME = "pending_otp"
     const val SECURE_AUTH_DATASTORE_NAME = "secure_auth"
     const val DEVICE_ID_DATASTORE_NAME = "device_id"
+    const val LANGUAGE_DATASTORE_NAME = "language_preferences"
 
     const val TINK_KEYSET_NAME = "kvickly_master_keyset"
     const val TINK_KEYSET_PREFS = "kvickly_tink_keyset_prefs"

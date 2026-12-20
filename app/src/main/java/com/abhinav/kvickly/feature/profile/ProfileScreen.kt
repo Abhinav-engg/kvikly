@@ -78,6 +78,9 @@ fun ProfileScreen(
                 when (event) {
                     ProfileEvent.NavigateToLogin -> currentOnLoginClick()
                     ProfileEvent.NavigateAfterLogout -> currentOnLoggedOut()
+                    ProfileEvent.NavigateToLanguageSelection -> Unit
+                    ProfileEvent.NavigateToAuth -> currentOnLoginClick()
+                    is ProfileEvent.ShowMessage -> Unit
                 }
             }
         }

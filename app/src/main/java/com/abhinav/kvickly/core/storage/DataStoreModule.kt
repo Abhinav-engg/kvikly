@@ -27,6 +27,10 @@ annotation class SecureAuthDataStore
 @Retention(AnnotationRetention.BINARY)
 annotation class DeviceIdDataStore
 
+@Qualifier
+@Retention(AnnotationRetention.BINARY)
+annotation class LanguageDataStore
+
 @Module
 @InstallIn(SingletonComponent::class)
 object DataStoreModule {
@@ -68,5 +72,15 @@ object DataStoreModule {
     ): DataStore<Preferences> = createPreferencesDataStore(
         context = context,
         name = StorageConstants.DEVICE_ID_DATASTORE_NAME,
+    )
+
+    @Provides
+    @Singleton
+    @LanguageDataStore
+    fun provideLanguageDataStore(
+        @ApplicationContext context: Context,
+    ): DataStore<Preferences> = createPreferencesDataStore(
+        context = context,
+        name = StorageConstants.LANGUAGE_DATASTORE_NAME,
     )
 }
