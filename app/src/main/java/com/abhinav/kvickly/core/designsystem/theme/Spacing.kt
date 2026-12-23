@@ -62,6 +62,12 @@ data class Spacing(
     val onboardingContentMaxWidth: Dp = 560.dp,
     val onboardingCompactHeightThreshold: Dp = 520.dp,
     val onboardingLandscapeWidthThreshold: Dp = 600.dp,
+    val workerPhotoPreviewSize: Dp = 140.dp,
+    val workerReviewPhotoSize: Dp = 56.dp,
+    val workerStepBarHeight: Dp = 4.dp,
+    val workerBioMinHeight: Dp = 96.dp,
+    val workerGenderChipMinHeight: Dp = 44.dp,
+    val workerStatusPhotoSize: Dp = 48.dp,
 )
 
 val LocalSpacing = staticCompositionLocalOf { Spacing() }
