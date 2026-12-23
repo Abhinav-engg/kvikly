@@ -37,6 +37,8 @@ import com.abhinav.kvickly.feature.auth.presentation.UiText
 import com.abhinav.kvickly.feature.home.HomeScreen
 import com.abhinav.kvickly.feature.onboarding.presentation.OnboardingScreen
 import com.abhinav.kvickly.feature.profile.ProfileScreen
+import com.abhinav.kvickly.feature.worker.onboarding.WorkerOnboardingScreen
+import com.abhinav.kvickly.feature.worker.status.WorkerVerificationStatusScreen
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.launch
 
@@ -228,6 +230,39 @@ fun KvicklyNavHost(
                         }
                     },
                     onLoggedOut = {
+                        navController.navigateClearingBackStack(mapLogoutToRoute())
+                    },
+                )
+            }
+
+            composable<AppRoute.WorkerOnboarding> {
+                WorkerOnboardingScreen(
+                    onNavigateToVerificationStatus = {
+                        navController.navigateClearingBackStack(AppRoute.WorkerVerificationStatus)
+                    },
+                    onNavigateToHome = {
+                        navController.navigateClearingBackStack(AppRoute.Home)
+                    },
+                    onNavigateToAuth = {
+                        navController.navigateClearingBackStack(mapLogoutToRoute())
+                    },
+                    onShowMessage = { message ->
+                        coroutineScope.launch {
+                            snackbarHostState.showSnackbar(message)
+                        }
+                    },
+                )
+            }
+
+            composable<AppRoute.WorkerVerificationStatus> {
+                WorkerVerificationStatusScreen(
+                    onNavigateToOnboarding = {
+                        navController.navigateClearingBackStack(AppRoute.WorkerOnboarding)
+                    },
+                    onNavigateToHome = {
+                        navController.navigateClearingBackStack(AppRoute.Home)
+                    },
+                    onNavigateToAuth = {
                         navController.navigateClearingBackStack(mapLogoutToRoute())
                     },
                 )
