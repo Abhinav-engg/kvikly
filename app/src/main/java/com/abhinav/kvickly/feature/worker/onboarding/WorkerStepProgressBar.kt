@@ -40,7 +40,7 @@ internal fun WorkerStepProgressBar(
                 totalSteps,
             ),
             style = MaterialTheme.typography.labelMedium,
-            color = colors.authSubtitle,
+            color = colors.authTitle,
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -54,7 +54,7 @@ internal fun WorkerStepProgressBar(
                         .height(spacing.workerStepBarHeight)
                         .clip(CircleShape)
                         .background(
-                            if (isReached) colors.inputFocusedBorder else colors.onboardingDotInactive,
+                            if (isReached) colors.stepActive else colors.stepInactive,
                         ),
                 )
             }

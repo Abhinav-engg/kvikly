@@ -22,6 +22,8 @@ import com.abhinav.kvickly.core.designsystem.theme.DesignSystemConstants
 import com.abhinav.kvickly.core.designsystem.theme.kvicklyColors
 import com.abhinav.kvickly.core.designsystem.theme.spacing
 import com.abhinav.kvickly.feature.profile.ProfileDetailRow
+import com.abhinav.kvickly.feature.worker.domain.formatDisplayDate
+import com.abhinav.kvickly.feature.worker.domain.maskAadhaarNumber
 import com.abhinav.kvickly.feature.worker.presentation.onboarding.WorkerOnboardingUiState
 
 @Composable
@@ -33,6 +35,22 @@ internal fun WorkerReviewStep(
     val colors = MaterialTheme.kvicklyColors
     val notProvided = stringResource(R.string.worker_onboarding_not_provided)
     val photoModel = uiState.selectedPhotoUri ?: uiState.uploadedPhotoUrl
+    val maskedSuffix = maskAadhaarNumber(uiState.aadhaarNumber)
+    val aadhaarDisplay = if (maskedSuffix.isNotEmpty()) {
+        stringResource(R.string.worker_aadhaar_masked_format, maskedSuffix)
+    } else {
+        notProvided
+    }
+    val phoneDisplay = if (uiState.alternateMobileNumber.isNotBlank()) {
+        stringResource(
+            R.string.profile_phone_value,
+            stringResource(R.string.default_country_code),
+            uiState.alternateMobileNumber,
+        )
+    } else {
+        notProvided
+    }
+    val dividerColor = MaterialTheme.colorScheme.outline
 
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -69,64 +87,62 @@ internal fun WorkerReviewStep(
                     )
                 }
             }
-            HorizontalDivider(
-                thickness = spacing.inputBorderWidth,
-                color = MaterialTheme.colorScheme.outline,
-            )
+            HorizontalDivider(thickness = spacing.inputBorderWidth, color = dividerColor)
             ProfileDetailRow(
                 label = stringResource(R.string.worker_field_dob_label),
-                value = uiState.dateOfBirth.ifBlank { notProvided },
+                value = formatDisplayDate(uiState.dateOfBirth).ifBlank { notProvided },
             )
-            HorizontalDivider(
-                thickness = spacing.inputBorderWidth,
-                color = MaterialTheme.colorScheme.outline,
-            )
+            HorizontalDivider(thickness = spacing.inputBorderWidth, color = dividerColor)
             ProfileDetailRow(
-                label = stringResource(R.string.profile_alternate_mobile_label),
-                value = uiState.alternateMobileNumber.ifBlank { notProvided },
+                label = stringResource(R.string.worker_field_alternate_mobile_label),
+                value = phoneDisplay,
             )
-            HorizontalDivider(
-                thickness = spacing.inputBorderWidth,
-                color = MaterialTheme.colorScheme.outline,
-            )
+            HorizontalDivider(thickness = spacing.inputBorderWidth, color = dividerColor)
             ProfileDetailRow(
-                label = stringResource(R.string.profile_email_label),
+                label = stringResource(R.string.worker_field_email_label),
                 value = uiState.emailId.ifBlank { notProvided },
-            )
-            HorizontalDivider(
-                thickness = spacing.inputBorderWidth,
-                color = MaterialTheme.colorScheme.outline,
-            )
-            ProfileDetailRow(
-                label = stringResource(R.string.profile_bio_label),
-                value = uiState.bio.ifBlank { notProvided },
             )
         }
         KvicklyDetailCard {
             ProfileDetailRow(
-                label = stringResource(R.string.worker_field_address_label),
-                value = uiState.address.ifBlank { notProvided },
+                label = stringResource(R.string.worker_field_house_number_label),
+                value = uiState.houseNumber.ifBlank { notProvided },
             )
-            HorizontalDivider(
-                thickness = spacing.inputBorderWidth,
-                color = MaterialTheme.colorScheme.outline,
-            )
+            HorizontalDivider(thickness = spacing.inputBorderWidth, color = dividerColor)
             ProfileDetailRow(
-                label = stringResource(R.string.worker_status_location_label),
-                value = stringResource(
-                    R.string.worker_status_location_format,
-                    uiState.city.ifBlank { notProvided },
-                    uiState.state.ifBlank { notProvided },
-                    uiState.pincode.ifBlank { notProvided },
-                ),
+                label = stringResource(R.string.worker_field_locality_label),
+                value = uiState.locality.ifBlank { notProvided },
             )
-            HorizontalDivider(
-                thickness = spacing.inputBorderWidth,
-                color = MaterialTheme.colorScheme.outline,
-            )
+            HorizontalDivider(thickness = spacing.inputBorderWidth, color = dividerColor)
             ProfileDetailRow(
-                label = stringResource(R.string.profile_service_area_label),
-                value = uiState.serviceArea.ifBlank { notProvided },
+                label = stringResource(R.string.worker_field_city_label),
+                value = uiState.city.ifBlank { notProvided },
+            )
+            HorizontalDivider(thickness = spacing.inputBorderWidth, color = dividerColor)
+            ProfileDetailRow(
+                label = stringResource(R.string.worker_field_state_label),
+                value = uiState.state.ifBlank { notProvided },
+            )
+            HorizontalDivider(thickness = spacing.inputBorderWidth, color = dividerColor)
+            ProfileDetailRow(
+                label = stringResource(R.string.worker_field_pincode_label),
+                value = uiState.pincode.ifBlank { notProvided },
+            )
+        }
+        KvicklyDetailCard {
+            ProfileDetailRow(
+                label = stringResource(R.string.worker_field_job_role_label),
+                value = uiState.jobRole?.let { stringResource(workerJobRoleLabel(it)) } ?: notProvided,
+            )
+            HorizontalDivider(thickness = spacing.inputBorderWidth, color = dividerColor)
+            ProfileDetailRow(
+                label = stringResource(R.string.worker_field_experience_label),
+                value = uiState.experience?.let { stringResource(workerExperienceLabel(it)) } ?: notProvided,
+            )
+            HorizontalDivider(thickness = spacing.inputBorderWidth, color = dividerColor)
+            ProfileDetailRow(
+                label = stringResource(R.string.worker_field_aadhaar_label),
+                value = aadhaarDisplay,
             )
         }
     }

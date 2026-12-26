@@ -10,6 +10,10 @@ internal object WorkerConstants {
     const val MAX_SERVICE_AREA_LENGTH = 200
     const val PINCODE_LENGTH = 6
     const val MOBILE_LENGTH = 10
+    const val AADHAAR_LENGTH = 12
+    const val AADHAAR_VISIBLE_SUFFIX_LENGTH = 4
+    const val ADDRESS_JOIN_SEPARATOR = ", "
+    const val DATE_DISPLAY_PATTERN = "dd/MM/yyyy"
 
     const val NAME_REGEX_PATTERN = "^[\\p{L}\\p{M}]+(?:[ '\\u2019-][\\p{L}\\p{M}]+)*$"
     const val SIMPLE_NAME_REGEX_PATTERN = "^[\\p{L}\\p{M}]+$"
@@ -73,12 +77,13 @@ internal object WorkerConstants {
     const val KEY_DOB = "worker_onboarding_dob"
     const val KEY_ALTERNATE_MOBILE = "worker_onboarding_alternate_mobile"
     const val KEY_EMAIL = "worker_onboarding_email"
-    const val KEY_BIO = "worker_onboarding_bio"
-    const val KEY_ADDRESS = "worker_onboarding_address"
+    const val KEY_HOUSE_NUMBER = "worker_onboarding_house_number"
+    const val KEY_LOCALITY = "worker_onboarding_locality"
     const val KEY_PINCODE = "worker_onboarding_pincode"
     const val KEY_STATE = "worker_onboarding_state"
     const val KEY_CITY = "worker_onboarding_city"
-    const val KEY_SERVICE_AREA = "worker_onboarding_service_area"
+    const val KEY_JOB_ROLE = "worker_onboarding_job_role"
+    const val KEY_EXPERIENCE = "worker_onboarding_experience"
     const val KEY_PHOTO_URI = "worker_onboarding_photo_uri"
     const val KEY_UPLOADED_PHOTO_URL = "worker_onboarding_uploaded_photo_url"
     const val KEY_UPLOADED_PHOTO_URI = "worker_onboarding_uploaded_photo_uri"

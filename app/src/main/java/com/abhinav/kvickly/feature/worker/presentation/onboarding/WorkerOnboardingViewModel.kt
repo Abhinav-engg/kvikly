@@ -13,10 +13,13 @@ import com.abhinav.kvickly.feature.auth.data.toDomainUser
 import com.abhinav.kvickly.feature.auth.presentation.ActionDebouncer
 import com.abhinav.kvickly.feature.auth.presentation.UiText
 import com.abhinav.kvickly.feature.worker.WorkerConstants
+import com.abhinav.kvickly.feature.worker.domain.joinWorkerAddress
 import com.abhinav.kvickly.feature.worker.domain.models.CreateWorkerProfileInput
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerError
+import com.abhinav.kvickly.feature.worker.domain.models.WorkerExperience
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerField
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerGender
+import com.abhinav.kvickly.feature.worker.domain.models.WorkerJobRole
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerResult
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerRouteDestination
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerVerificationStatus
@@ -58,12 +61,13 @@ class WorkerOnboardingViewModel @Inject constructor(
             dateOfBirth = initialDraft.dateOfBirth,
             alternateMobileNumber = initialDraft.alternateMobileNumber,
             emailId = initialDraft.emailId,
-            bio = initialDraft.bio,
-            address = initialDraft.address,
+            houseNumber = initialDraft.houseNumber,
+            locality = initialDraft.locality,
             pincode = initialDraft.pincode,
             state = initialDraft.state,
             city = initialDraft.city,
-            serviceArea = initialDraft.serviceArea,
+            jobRole = initialDraft.jobRole,
+            experience = initialDraft.experience,
             selectedPhotoUri = initialDraft.selectedPhotoUri,
             uploadedPhotoUrl = initialDraft.uploadedPhotoUrl,
             isOffline = !connectivityObserver.isCurrentlyOnline(),
@@ -97,9 +101,11 @@ class WorkerOnboardingViewModel @Inject constructor(
 
     fun onEmailChanged(value: String) = updateField(WorkerField.EMAIL) { it.copy(emailId = value) }
 
-    fun onBioChanged(value: String) = updateField(WorkerField.BIO) { it.copy(bio = value) }
+    fun onHouseNumberChanged(value: String) =
+        updateAddressField(WorkerField.HOUSE_NUMBER) { it.copy(houseNumber = value) }
 
-    fun onAddressChanged(value: String) = updateField(WorkerField.ADDRESS) { it.copy(address = value) }
+    fun onLocalityChanged(value: String) =
+        updateAddressField(WorkerField.LOCALITY) { it.copy(locality = value) }
 
     fun onPincodeChanged(value: String) {
         val digits = value.filter(Char::isDigit).take(WorkerConstants.PINCODE_LENGTH)
@@ -110,7 +116,22 @@ class WorkerOnboardingViewModel @Inject constructor(
 
     fun onCityChanged(value: String) = updateField(WorkerField.CITY) { it.copy(city = value) }
 
-    fun onServiceAreaChanged(value: String) = updateField(WorkerField.SERVICE_AREA) { it.copy(serviceArea = value) }
+    fun onJobRoleSelected(jobRole: WorkerJobRole) = updateField(WorkerField.JOB_ROLE) { it.copy(jobRole = jobRole) }
+
+    fun onExperienceSelected(experience: WorkerExperience) =
+        updateField(WorkerField.EXPERIENCE) { it.copy(experience = experience) }
+
+    fun onAadhaarChanged(value: String) {
+        if (_uiState.value.isBusy) return
+        val digits = value.filter(Char::isDigit).take(WorkerConstants.AADHAAR_LENGTH)
+        _uiState.update { current ->
+            current.copy(
+                aadhaarNumber = digits,
+                fieldErrors = current.fieldErrors - WorkerField.AADHAAR,
+                bannerError = null,
+            )
+        }
+    }
 
     fun onPhotoSelected(uriString: String?) {
         if (_uiState.value.isBusy) return
@@ -127,12 +148,21 @@ class WorkerOnboardingViewModel @Inject constructor(
 
     fun onFieldFocusLost(field: WorkerField) {
         val state = _uiState.value
-        val error = validateWorkerOnboardingField(field, state, currentSessionUser()?.phone)
+        val loginPhone = currentSessionUser()?.phone
+        val error = validateWorkerOnboardingField(field, state, loginPhone)
         _uiState.update { current ->
-            val updatedErrors = if (error != null) {
+            var updatedErrors = if (error != null) {
                 current.fieldErrors + (field to error)
             } else {
                 current.fieldErrors - field
+            }
+            if (field == WorkerField.HOUSE_NUMBER || field == WorkerField.LOCALITY) {
+                val joinedError = validateWorkerOnboardingField(WorkerField.ADDRESS, state, loginPhone)
+                updatedErrors = if (joinedError != null) {
+                    updatedErrors + (WorkerField.ADDRESS to joinedError)
+                } else {
+                    updatedErrors - WorkerField.ADDRESS
+                }
             }
             current.copy(fieldErrors = updatedErrors)
         }
@@ -140,7 +170,7 @@ class WorkerOnboardingViewModel @Inject constructor(
 
     fun onNextStepClick() {
         val state = _uiState.value
-        if (state.isBusy || !debouncer.canTrigger()) return
+        if (!state.canContinue || !debouncer.canTrigger()) return
         val nextStep = state.currentStep.next() ?: return
         val stepErrors = validateWorkerOnboardingStep(state.currentStep, state, currentSessionUser()?.phone)
         if (stepErrors.isNotEmpty()) {
@@ -229,8 +259,8 @@ class WorkerOnboardingViewModel @Inject constructor(
             dateOfBirth = dateOfBirth,
             alternateMobileNumber = state.alternateMobileNumber.trim().takeIf { it.isNotEmpty() },
             emailId = state.emailId.trim().takeIf { it.isNotEmpty() },
-            bio = state.bio.trim().takeIf { it.isNotEmpty() },
-            address = state.address.trim(),
+            bio = null,
+            address = joinWorkerAddress(state.houseNumber, state.locality),
             pincode = state.pincode.trim(),
             state = state.state.trim(),
             city = state.city.trim(),
@@ -246,7 +276,7 @@ class WorkerOnboardingViewModel @Inject constructor(
                         }
                     }
                     draftStore.clear()
-                    _uiState.update { it.copy(isSubmitting = false) }
+                    _uiState.update { it.copy(isSubmitting = false, aadhaarNumber = "") }
                     _events.send(WorkerOnboardingEvent.ShowMessage(UiText(R.string.worker_onboarding_submit_success)))
                     val event = if (result.data.verificationStatus == WorkerVerificationStatus.VERIFIED) {
                         WorkerOnboardingEvent.NavigateToHome
@@ -289,7 +319,7 @@ class WorkerOnboardingViewModel @Inject constructor(
             sessionStore.setWorkerHasProfile(true)
             draftStore.clear()
             val destination = currentSessionUser()?.toDomainUser()?.let { resolveWorkerDestinationUseCase(it) }
-            _uiState.update { it.copy(isSubmitting = false) }
+            _uiState.update { it.copy(isSubmitting = false, aadhaarNumber = "") }
             _events.send(
                 if (destination == WorkerRouteDestination.HOME) {
                     WorkerOnboardingEvent.NavigateToHome
@@ -335,6 +365,19 @@ class WorkerOnboardingViewModel @Inject constructor(
         updateAndPersist { current ->
             transform(current).copy(
                 fieldErrors = current.fieldErrors - field,
+                bannerError = null,
+            )
+        }
+    }
+
+    private fun updateAddressField(
+        field: WorkerField,
+        transform: (WorkerOnboardingUiState) -> WorkerOnboardingUiState,
+    ) {
+        if (_uiState.value.isBusy) return
+        updateAndPersist { current ->
+            transform(current).copy(
+                fieldErrors = current.fieldErrors - field - WorkerField.ADDRESS,
                 bannerError = null,
             )
         }

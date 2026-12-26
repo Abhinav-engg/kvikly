@@ -1,8 +1,10 @@
 package com.abhinav.kvickly.feature.worker.presentation.onboarding
 
 enum class WorkerOnboardingStep {
-    PERSONAL_DETAILS,
-    ADDRESS_AND_SERVICE_AREA,
+    BASIC,
+    CONTACT,
+    LOCATION,
+    WORK,
     PHOTO,
     REVIEW_AND_SUBMIT;
 

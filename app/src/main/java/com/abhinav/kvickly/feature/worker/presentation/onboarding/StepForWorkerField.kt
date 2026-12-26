@@ -7,15 +7,23 @@ internal fun stepForWorkerField(field: WorkerField): WorkerOnboardingStep =
         WorkerField.NAME,
         WorkerField.GENDER,
         WorkerField.DATE_OF_BIRTH,
+        -> WorkerOnboardingStep.BASIC
         WorkerField.ALTERNATE_MOBILE,
         WorkerField.EMAIL,
-        WorkerField.BIO,
-        -> WorkerOnboardingStep.PERSONAL_DETAILS
+        -> WorkerOnboardingStep.CONTACT
+        WorkerField.HOUSE_NUMBER,
+        WorkerField.LOCALITY,
         WorkerField.ADDRESS,
         WorkerField.PINCODE,
         WorkerField.STATE,
         WorkerField.CITY,
-        WorkerField.SERVICE_AREA,
-        -> WorkerOnboardingStep.ADDRESS_AND_SERVICE_AREA
+        -> WorkerOnboardingStep.LOCATION
+        WorkerField.JOB_ROLE,
+        WorkerField.EXPERIENCE,
+        WorkerField.AADHAAR,
+        -> WorkerOnboardingStep.WORK
         WorkerField.PROFILE_PICTURE -> WorkerOnboardingStep.PHOTO
+        WorkerField.BIO,
+        WorkerField.SERVICE_AREA,
+        -> WorkerOnboardingStep.REVIEW_AND_SUBMIT
     }
