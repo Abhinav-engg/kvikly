@@ -16,5 +16,6 @@ internal object DesignSystemConstants {
     const val MULTILINE_MAX_LINES = 5
     const val STEP_ANIMATION_DURATION_MS = 220
     const val FULL_WEIGHT = 1f
+    const val CONTINUE_BUTTON_WEIGHT = 2f
     const val EMPTY_COUNT = 0
 }

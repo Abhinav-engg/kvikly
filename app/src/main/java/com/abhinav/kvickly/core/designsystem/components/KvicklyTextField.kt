@@ -1,5 +1,6 @@
 package com.abhinav.kvickly.core.designsystem.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -13,9 +14,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -57,6 +61,12 @@ fun KvicklyTextField(
     onImeAction: () -> Unit = {},
     onFocusLost: () -> Unit = {},
     onClick: (() -> Unit)? = null,
+    @DrawableRes leadingIconRes: Int? = null,
+    @DrawableRes trailingIconRes: Int? = null,
+    trailingIconSize: Dp? = null,
+    isRequired: Boolean = false,
+    optionalSuffix: String? = null,
+    isHighlighted: Boolean = false,
 ) {
     val colors = MaterialTheme.kvicklyColors
     val spacing = MaterialTheme.spacing
@@ -64,18 +74,20 @@ fun KvicklyTextField(
     var isFocused by remember { mutableStateOf(false) }
     var wasFocused by remember { mutableStateOf(false) }
     val isError = errorMessage != null
+    val active = isFocused || isHighlighted
+    val iconTint = if (enabled) colors.phoneCodeText else colors.onButtonDisabled
 
     val borderColor by animateColorAsState(
         targetValue = when {
             isError -> MaterialTheme.colorScheme.error
-            isFocused -> colors.inputFocusedBorder
+            active -> colors.inputFocusedBorder
             else -> MaterialTheme.colorScheme.outline
         },
         animationSpec = tween(durationMillis = DesignSystemConstants.FOCUS_ANIMATION_DURATION_MS),
         label = label,
     )
     val borderWidth by animateDpAsState(
-        targetValue = if (isFocused || isError) {
+        targetValue = if (active || isError) {
             spacing.inputFocusedBorderWidth
         } else {
             spacing.inputBorderWidth
@@ -88,10 +100,10 @@ fun KvicklyTextField(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(spacing.xs),
     ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelLarge,
-            color = colors.authTitle,
+        KvicklyRequiredLabel(
+            label = label,
+            isRequired = isRequired,
+            optionalSuffix = optionalSuffix,
         )
         val fieldBoxModifier = Modifier
             .fillMaxWidth()
@@ -100,12 +112,21 @@ fun KvicklyTextField(
             .background(MaterialTheme.colorScheme.surface)
             .border(borderWidth, borderColor, shape)
         if (onClick != null) {
-            Box(
+            Row(
                 modifier = fieldBoxModifier
                     .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
                     .padding(horizontal = spacing.md, vertical = spacing.sm),
-                contentAlignment = Alignment.CenterStart,
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(spacing.sm),
             ) {
+                if (leadingIconRes != null) {
+                    Icon(
+                        painter = painterResource(id = leadingIconRes),
+                        contentDescription = null,
+                        tint = iconTint,
+                        modifier = Modifier.size(spacing.workerFieldIconSize),
+                    )
+                }
                 Text(
                     text = value.ifEmpty { placeholder },
                     style = if (value.isEmpty()) {
@@ -120,7 +141,16 @@ fun KvicklyTextField(
                     },
                     maxLines = DesignSystemConstants.SINGLE_LINE,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(DesignSystemConstants.FULL_WEIGHT),
                 )
+                if (trailingIconRes != null) {
+                    Icon(
+                        painter = painterResource(id = trailingIconRes),
+                        contentDescription = null,
+                        tint = iconTint,
+                        modifier = Modifier.size(trailingIconSize ?: spacing.workerFieldIconSize),
+                    )
+                }
             }
         } else {
             BasicTextField(
@@ -162,25 +192,47 @@ fun KvicklyTextField(
                         isFocused = focusState.isFocused
                     },
                 decorationBox = { innerTextField ->
-                    Box(
+                    Row(
                         modifier = fieldBoxModifier
                             .padding(horizontal = spacing.md, vertical = spacing.sm),
-                        contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart,
+                        verticalAlignment = if (singleLine) Alignment.CenterVertically else Alignment.Top,
+                        horizontalArrangement = Arrangement.spacedBy(spacing.sm),
                     ) {
-                        if (value.isEmpty()) {
-                            Text(
-                                text = placeholder,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.outline,
-                                maxLines = if (singleLine) {
-                                    DesignSystemConstants.SINGLE_LINE
-                                } else {
-                                    DesignSystemConstants.MULTILINE_MIN_LINES
-                                },
-                                overflow = TextOverflow.Ellipsis,
+                        if (leadingIconRes != null) {
+                            Icon(
+                                painter = painterResource(id = leadingIconRes),
+                                contentDescription = null,
+                                tint = iconTint,
+                                modifier = Modifier.size(spacing.workerFieldIconSize),
                             )
                         }
-                        innerTextField()
+                        Box(
+                            modifier = Modifier.weight(DesignSystemConstants.FULL_WEIGHT),
+                            contentAlignment = if (singleLine) Alignment.CenterStart else Alignment.TopStart,
+                        ) {
+                            if (value.isEmpty()) {
+                                Text(
+                                    text = placeholder,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.outline,
+                                    maxLines = if (singleLine) {
+                                        DesignSystemConstants.SINGLE_LINE
+                                    } else {
+                                        DesignSystemConstants.MULTILINE_MIN_LINES
+                                    },
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            innerTextField()
+                        }
+                        if (trailingIconRes != null) {
+                            Icon(
+                                painter = painterResource(id = trailingIconRes),
+                                contentDescription = null,
+                                tint = iconTint,
+                                modifier = Modifier.size(trailingIconSize ?: spacing.workerFieldIconSize),
+                            )
+                        }
                     }
                 },
             )

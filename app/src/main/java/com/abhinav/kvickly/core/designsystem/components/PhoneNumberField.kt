@@ -1,5 +1,6 @@
 package com.abhinav.kvickly.core.designsystem.components
 
+import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -61,6 +62,10 @@ fun PhoneNumberField(
     enabled: Boolean = true,
     isError: Boolean = false,
     onDone: () -> Unit = {},
+    @DrawableRes leadingIconRes: Int? = null,
+    onFocusLost: () -> Unit = {},
+    isCountryPickerEnabled: Boolean = true,
+    imeAction: ImeAction = ImeAction.Done,
 ) {
     require(maxLength > 0)
 
@@ -70,6 +75,7 @@ fun PhoneNumberField(
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     var isFocused by remember { mutableStateOf(false) }
+    var wasFocused by remember { mutableStateOf(false) }
 
     val borderColor by animateColorAsState(
         targetValue = when {
@@ -97,6 +103,23 @@ fun PhoneNumberField(
         )
     }
 
+    val countryBoxModifier = if (isCountryPickerEnabled) {
+        Modifier
+            .defaultMinSize(minWidth = spacing.countryCodeWidth)
+            .fillMaxHeight()
+            .clickable(enabled = enabled, role = Role.Button) {
+                focusManager.clearFocus(force = true)
+                keyboardController?.hide()
+                onCountryCodeClick()
+            }
+            .padding(horizontal = spacing.sm)
+    } else {
+        Modifier
+            .defaultMinSize(minWidth = spacing.countryCodeWidth)
+            .fillMaxHeight()
+            .padding(horizontal = spacing.md)
+    }
+
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -108,32 +131,35 @@ fun PhoneNumberField(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
-            modifier = Modifier
-                .defaultMinSize(minWidth = spacing.countryCodeWidth)
-                .fillMaxHeight()
-                .clickable(enabled = enabled, role = Role.Button) {
-                    focusManager.clearFocus(force = true)
-                    keyboardController?.hide()
-                    onCountryCodeClick()
-                }
-                .padding(horizontal = spacing.sm),
+            modifier = countryBoxModifier,
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (leadingIconRes != null) {
+                Icon(
+                    painter = painterResource(id = leadingIconRes),
+                    contentDescription = null,
+                    tint = colors.phoneCodeText,
+                    modifier = Modifier.size(spacing.workerFieldIconSize),
+                )
+                Spacer(modifier = Modifier.width(spacing.sm))
+            }
             Text(
                 text = countryCode,
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.phoneCodeText,
-                maxLines = 1,
+                maxLines = DesignSystemConstants.SINGLE_LINE,
                 softWrap = false,
             )
-            Spacer(modifier = Modifier.width(spacing.sm))
-            Icon(
-                painter = painterResource(id = R.drawable.ic_chevron_down),
-                contentDescription = stringResource(R.string.select_country_code_content_description),
-                tint = colors.phoneCodeText,
-                modifier = Modifier.size(spacing.chevronSize),
-            )
+            if (isCountryPickerEnabled) {
+                Spacer(modifier = Modifier.width(spacing.sm))
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_chevron_down),
+                    contentDescription = stringResource(R.string.select_country_code_content_description),
+                    tint = colors.phoneCodeText,
+                    modifier = Modifier.size(spacing.chevronSize),
+                )
+            }
         }
 
         VerticalDivider(
@@ -153,15 +179,22 @@ fun PhoneNumberField(
             singleLine = true,
             keyboardOptions = KeyboardOptions(
                 keyboardType = KeyboardType.Phone,
-                imeAction = ImeAction.Done,
+                imeAction = imeAction,
             ),
-            keyboardActions = KeyboardActions(onDone = { onDone() }),
+            keyboardActions = KeyboardActions(
+                onNext = { onDone() },
+                onDone = { onDone() },
+            ),
             textStyle = MaterialTheme.typography.bodyMedium.copy(color = colors.authTitle),
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             modifier = Modifier
-                .weight(1f)
+                .weight(DesignSystemConstants.FULL_WEIGHT)
                 .fillMaxHeight()
                 .onFocusChanged { focusState ->
+                    if (wasFocused && !focusState.isFocused) {
+                        onFocusLost()
+                    }
+                    wasFocused = focusState.isFocused
                     isFocused = focusState.isFocused
                 },
             decorationBox = { innerTextField ->

@@ -17,10 +17,10 @@ import com.abhinav.kvickly.core.designsystem.theme.spacing
 
 @Composable
 fun AuthHeader(
-    @DrawableRes iconRes: Int,
     title: String,
     subtitle: String,
     modifier: Modifier = Modifier,
+    @DrawableRes iconRes: Int? = null,
 ) {
     val colors = MaterialTheme.kvicklyColors
     val spacing = MaterialTheme.spacing
@@ -28,13 +28,15 @@ fun AuthHeader(
     Column(modifier = modifier.fillMaxWidth()) {
         KvicklyLogo()
         Spacer(modifier = Modifier.height(spacing.lg))
-        Icon(
-            painter = painterResource(id = iconRes),
-            contentDescription = null,
-            tint = colors.authIcon,
-            modifier = Modifier.size(spacing.authIconSize),
-        )
-        Spacer(modifier = Modifier.height(spacing.sm))
+        if (iconRes != null) {
+            Icon(
+                painter = painterResource(id = iconRes),
+                contentDescription = null,
+                tint = colors.authIcon,
+                modifier = Modifier.size(spacing.authIconSize),
+            )
+            Spacer(modifier = Modifier.height(spacing.sm))
+        }
         Text(
             text = title,
             style = MaterialTheme.typography.headlineLarge,

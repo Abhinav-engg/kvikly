@@ -51,6 +51,12 @@ internal val OnboardingBorderStart = Color(0xFF21746F)
 internal val OnboardingBorderEnd = Color(0xFF33C5C0)
 internal val OnboardingArrowStart = Color(0xFF89E8D4)
 internal val OnboardingArrowEnd = Color(0xFF33C4BF)
+internal val RequiredAsteriskRed = Color(0xFFC82835)
+internal val StepActiveTeal = Color(0xFF00B8AC)
+internal val StepInactiveTeal = Color(0xFFB1E9E3)
+internal val SectionIconTeal = Color(0xFF007D75)
+internal val SelectedSegmentTint = Color(0xFFE3F8F5)
+internal val SegmentDividerGray = Color(0xFFD4D9D8)
 
 val LightColorScheme: ColorScheme = lightColorScheme(
     primary = Teal500,
@@ -109,6 +115,12 @@ data class KvicklyColors(
     val onboardingArrowGradient: Brush,
     val onboardingDotActive: Color,
     val onboardingDotInactive: Color,
+    val requiredAsterisk: Color,
+    val stepActive: Color,
+    val stepInactive: Color,
+    val sectionIcon: Color,
+    val selectedSegment: Color,
+    val segmentDivider: Color,
 )
 
 val LightKvicklyColors = KvicklyColors(
@@ -149,6 +161,12 @@ val LightKvicklyColors = KvicklyColors(
     ),
     onboardingDotActive = Teal500,
     onboardingDotInactive = Mint200,
+    requiredAsterisk = RequiredAsteriskRed,
+    stepActive = StepActiveTeal,
+    stepInactive = StepInactiveTeal,
+    sectionIcon = SectionIconTeal,
+    selectedSegment = SelectedSegmentTint,
+    segmentDivider = SegmentDividerGray,
 )
 
 val DarkKvicklyColours: KvicklyColors = LightKvicklyColors

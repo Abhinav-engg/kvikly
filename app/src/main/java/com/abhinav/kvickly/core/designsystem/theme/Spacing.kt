@@ -65,9 +65,16 @@ data class Spacing(
     val workerPhotoPreviewSize: Dp = 140.dp,
     val workerReviewPhotoSize: Dp = 56.dp,
     val workerStepBarHeight: Dp = 4.dp,
-    val workerBioMinHeight: Dp = 96.dp,
     val workerGenderChipMinHeight: Dp = 44.dp,
     val workerStatusPhotoSize: Dp = 48.dp,
+    val workerFieldIconSize: Dp = 20.dp,
+    val workerSectionIconSize: Dp = 26.dp,
+    val workerRadioSize: Dp = 18.dp,
+    val workerRadioStrokeWidth: Dp = 1.5.dp,
+    val workerRadioSelectedStrokeWidth: Dp = 4.dp,
+    val workerBackIconSize: Dp = 16.dp,
+    val workerSegmentInnerCorner: Dp = 6.dp,
+    val workerDropdownMaxWidth: Dp = 320.dp,
 )
 
 val LocalSpacing = staticCompositionLocalOf { Spacing() }
