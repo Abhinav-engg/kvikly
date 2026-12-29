@@ -75,6 +75,18 @@ data class Spacing(
     val workerBackIconSize: Dp = 16.dp,
     val workerSegmentInnerCorner: Dp = 6.dp,
     val workerDropdownMaxWidth: Dp = 320.dp,
+    val verificationIllustrationMaxHeight: Dp = 220.dp,
+    val verificationStatusIllustrationHeight: Dp = 168.dp,
+    val verificationFeatureIconSize: Dp = 22.dp,
+    val verificationDocIconSize: Dp = 28.dp,
+    val verificationCheckBadgeSize: Dp = 24.dp,
+    val verificationCheckboxSize: Dp = 22.dp,
+    val verificationProgressSize: Dp = 44.dp,
+    val verificationProgressStroke: Dp = 4.dp,
+    val verificationDotSize: Dp = 10.dp,
+    val verificationDotGap: Dp = 8.dp,
+    val verificationCardPadding: Dp = 18.dp,
+    val verificationBackButtonWeight: Dp = 108.dp,
 )
 
 val LocalSpacing = staticCompositionLocalOf { Spacing() }

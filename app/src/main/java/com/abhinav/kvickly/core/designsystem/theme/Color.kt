@@ -57,6 +57,15 @@ internal val StepInactiveTeal = Color(0xFFB1E9E3)
 internal val SectionIconTeal = Color(0xFF007D75)
 internal val SelectedSegmentTint = Color(0xFFE3F8F5)
 internal val SegmentDividerGray = Color(0xFFD4D9D8)
+internal val VerificationCardTint = Color(0xFFF4FCFB)
+internal val VerificationCardBorder = Color(0xFF9BE0E0)
+internal val VerificationErrorBackground = Color(0xFFFFF0F1)
+internal val VerificationErrorBorder = Color(0xFFF5BCC3)
+internal val VerificationErrorText = Color(0xFFB92946)
+internal val VerificationSuccessTeal = Color(0xFF00C49F)
+internal val VerificationVerifiedGreen = Color(0xFF00816F)
+internal val VerificationSupportBorder = Color(0xFF8B9997)
+internal val VerificationDotInactive = Color(0xFF8DE0D9)
 
 val LightColorScheme: ColorScheme = lightColorScheme(
     primary = Teal500,
@@ -121,6 +130,15 @@ data class KvicklyColors(
     val sectionIcon: Color,
     val selectedSegment: Color,
     val segmentDivider: Color,
+    val verificationCardBackground: Color,
+    val verificationCardBorder: Color,
+    val verificationErrorBackground: Color,
+    val verificationErrorBorder: Color,
+    val verificationErrorText: Color,
+    val verificationSuccessAccent: Color,
+    val verificationVerifiedLabel: Color,
+    val verificationSupportBorder: Color,
+    val verificationDotInactive: Color,
 )
 
 val LightKvicklyColors = KvicklyColors(
@@ -167,6 +185,15 @@ val LightKvicklyColors = KvicklyColors(
     sectionIcon = SectionIconTeal,
     selectedSegment = SelectedSegmentTint,
     segmentDivider = SegmentDividerGray,
+    verificationCardBackground = VerificationCardTint,
+    verificationCardBorder = VerificationCardBorder,
+    verificationErrorBackground = VerificationErrorBackground,
+    verificationErrorBorder = VerificationErrorBorder,
+    verificationErrorText = VerificationErrorText,
+    verificationSuccessAccent = VerificationSuccessTeal,
+    verificationVerifiedLabel = VerificationVerifiedGreen,
+    verificationSupportBorder = VerificationSupportBorder,
+    verificationDotInactive = VerificationDotInactive,
 )
 
 val DarkKvicklyColours: KvicklyColors = LightKvicklyColors
