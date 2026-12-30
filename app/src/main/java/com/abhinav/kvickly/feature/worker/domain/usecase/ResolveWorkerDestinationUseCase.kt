@@ -5,10 +5,10 @@ import com.abhinav.kvickly.feature.auth.domain.models.User
 import com.abhinav.kvickly.feature.auth.domain.models.UserRole
 import com.abhinav.kvickly.feature.auth.domain.models.UserStatus
 import com.abhinav.kvickly.feature.worker.domain.WorkerRepository
+import com.abhinav.kvickly.feature.worker.domain.models.VerificationAttemptStatus
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerError
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerResult
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerRouteDestination
-import com.abhinav.kvickly.feature.worker.domain.models.WorkerVerificationStatus
 import javax.inject.Inject
 
 class ResolveWorkerDestinationUseCase internal constructor(
@@ -29,17 +29,13 @@ class ResolveWorkerDestinationUseCase internal constructor(
     suspend operator fun invoke(user: User): WorkerRouteDestination {
         if (user.role != UserRole.WORKER) return WorkerRouteDestination.HOME
         if (user.status == UserStatus.SUSPENDED) return WorkerRouteDestination.VERIFICATION_STATUS
-        return when (val result = workerRepository.getProfile()) {
+        return when (val profileResult = workerRepository.getProfile()) {
             is WorkerResult.Success -> {
                 setCachedHasProfile(true)
-                if (result.data.verificationStatus == WorkerVerificationStatus.VERIFIED) {
-                    WorkerRouteDestination.HOME
-                } else {
-                    WorkerRouteDestination.VERIFICATION_STATUS
-                }
+                resolveFromVerification(user.status)
             }
             is WorkerResult.Failure -> {
-                if (result.error is WorkerError.ProfileNotFound) {
+                if (profileResult.error is WorkerError.ProfileNotFound) {
                     setCachedHasProfile(false)
                     WorkerRouteDestination.ONBOARDING
                 } else {
@@ -48,6 +44,28 @@ class ResolveWorkerDestinationUseCase internal constructor(
             }
         }
     }
+
+    private suspend fun resolveFromVerification(status: UserStatus): WorkerRouteDestination =
+        when (val latest = workerRepository.getLatestVerification()) {
+            is WorkerResult.Success -> {
+                if (latest.data.status == VerificationAttemptStatus.VERIFIED) {
+                    WorkerRouteDestination.HOME
+                } else {
+                    WorkerRouteDestination.VERIFICATION_STATUS
+                }
+            }
+            is WorkerResult.Failure -> {
+                if (latest.error is WorkerError.VerificationNotFound) {
+                    if (status == UserStatus.ACTIVE) {
+                        WorkerRouteDestination.HOME
+                    } else {
+                        WorkerRouteDestination.VERIFICATION_STATUS
+                    }
+                } else {
+                    WorkerRouteDestination.VERIFICATION_STATUS
+                }
+            }
+        }
 
     private fun resolveFallback(
         status: UserStatus,

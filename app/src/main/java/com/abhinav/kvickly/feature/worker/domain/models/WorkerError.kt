@@ -39,6 +39,14 @@ sealed interface WorkerError {
 
     data class StorageError(val detail: String? = null) : WorkerError
 
+    data class AlreadyVerified(val detail: String? = null) : WorkerError
+
+    data class VerificationNotFound(val detail: String? = null) : WorkerError
+
+    data class DigiLockerNotAuthenticated(val detail: String? = null) : WorkerError
+
+    data class KycProviderError(val detail: String? = null) : WorkerError
+
     data class Server(val detail: String? = null) : WorkerError
 
     data class Unknown(val detail: String? = null) : WorkerError

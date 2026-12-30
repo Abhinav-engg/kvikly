@@ -34,6 +34,10 @@ internal fun mapApiError(
         NetworkConstants.ERROR_INVALID_FILE_TYPE -> AppError.InvalidFileType(detail)
         NetworkConstants.ERROR_STORAGE_ERROR -> AppError.StorageError(detail)
         NetworkConstants.ERROR_FILE_READ_ERROR -> AppError.FileReadError(detail)
+        NetworkConstants.ERROR_ALREADY_VERIFIED -> AppError.AlreadyVerified(detail)
+        NetworkConstants.ERROR_VERIFICATION_NOT_FOUND -> AppError.VerificationNotFound(detail)
+        NetworkConstants.ERROR_DIGILOCKER_NOT_AUTHENTICATED -> AppError.DigiLockerNotAuthenticated(detail)
+        NetworkConstants.ERROR_KYC_PROVIDER_ERROR -> AppError.KycProviderError(detail)
         else -> when (statusCode) {
             NetworkConstants.HTTP_TOO_MANY_REQUESTS -> AppError.RateLimited(retryAfterSeconds, detail)
             NetworkConstants.HTTP_UNAUTHORIZED -> AppError.Unauthorized(code, detail)

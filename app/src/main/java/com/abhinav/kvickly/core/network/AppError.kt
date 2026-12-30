@@ -77,6 +77,22 @@ sealed interface AppError {
         val detail: String? = null,
     ) : AppError
 
+    data class AlreadyVerified(
+        val detail: String? = null,
+    ) : AppError
+
+    data class VerificationNotFound(
+        val detail: String? = null,
+    ) : AppError
+
+    data class DigiLockerNotAuthenticated(
+        val detail: String? = null,
+    ) : AppError
+
+    data class KycProviderError(
+        val detail: String? = null,
+    ) : AppError
+
     data class Conflict(
         val code: String? = null,
         val detail: String? = null,

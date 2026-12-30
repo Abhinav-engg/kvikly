@@ -9,13 +9,19 @@ import com.abhinav.kvickly.core.network.safeApiCall
 import com.abhinav.kvickly.core.session.AuthState
 import com.abhinav.kvickly.core.session.SessionManager
 import com.abhinav.kvickly.core.session.SessionUserStatus
+import com.abhinav.kvickly.feature.worker.data.mapper.toCompleteVerificationDto
 import com.abhinav.kvickly.feature.worker.data.mapper.toCreateWorkerProfileDto
+import com.abhinav.kvickly.feature.worker.data.mapper.toDomainInitiateVerification
+import com.abhinav.kvickly.feature.worker.data.mapper.toDomainVerificationAttempt
 import com.abhinav.kvickly.feature.worker.data.mapper.toDomainWorkerProfile
 import com.abhinav.kvickly.feature.worker.data.mapper.toUpdateWorkerProfileDto
 import com.abhinav.kvickly.feature.worker.data.mapper.toWorkerError
 import com.abhinav.kvickly.feature.worker.domain.WorkerRepository
+import com.abhinav.kvickly.feature.worker.domain.models.CompleteVerificationInput
 import com.abhinav.kvickly.feature.worker.domain.models.CreateWorkerProfileInput
+import com.abhinav.kvickly.feature.worker.domain.models.InitiateVerificationResult
 import com.abhinav.kvickly.feature.worker.domain.models.UpdateWorkerProfileInput
+import com.abhinav.kvickly.feature.worker.domain.models.VerificationAttempt
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerError
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerProfile
 import com.abhinav.kvickly.feature.worker.domain.models.WorkerResult
@@ -58,6 +64,29 @@ class WorkerRepositoryImpl @Inject constructor(
         executeWorkerCall(
             call = { userApi.updateName(UpdateNameRequestDto(name = name.trim())) },
             transform = { dto -> dto.name?.trim()?.takeIf { it.isNotEmpty() } },
+        )
+
+    override suspend fun initiateDigiLockerVerification(): WorkerResult<InitiateVerificationResult> =
+        executeWorkerCall(
+            call = { workerApi.initiateDigiLockerVerification() },
+            transform = ::toDomainInitiateVerification,
+        )
+
+    override suspend fun completeVerification(input: CompleteVerificationInput): WorkerResult<VerificationAttempt> =
+        executeWorkerCall(
+            call = {
+                workerApi.completeVerification(
+                    verificationId = input.verificationId,
+                    request = toCompleteVerificationDto(input),
+                )
+            },
+            transform = ::toDomainVerificationAttempt,
+        )
+
+    override suspend fun getLatestVerification(): WorkerResult<VerificationAttempt> =
+        executeWorkerCall(
+            call = { workerApi.getLatestVerification() },
+            transform = ::toDomainVerificationAttempt,
         )
 
     private suspend fun <T, R> executeWorkerCall(

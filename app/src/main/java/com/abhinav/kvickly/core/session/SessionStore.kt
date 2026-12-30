@@ -83,4 +83,30 @@ class SessionStore @Inject constructor(
 
     suspend fun getWorkerHasProfile(): Boolean? =
         dataStore.readPreferencesSafe()[SessionPreferenceKeys.WORKER_HAS_PROFILE]
+
+    suspend fun savePendingVerification(pending: PendingVerificationSession?) {
+        dataStore.edit { preferences ->
+            if (pending == null || pending.verificationId.isBlank()) {
+                preferences.remove(SessionPreferenceKeys.PENDING_VERIFICATION_ID)
+                preferences.remove(SessionPreferenceKeys.PENDING_VERIFICATION_VALID_UPTO)
+            } else {
+                preferences[SessionPreferenceKeys.PENDING_VERIFICATION_ID] = pending.verificationId
+                if (pending.validUpto.isNullOrBlank()) {
+                    preferences.remove(SessionPreferenceKeys.PENDING_VERIFICATION_VALID_UPTO)
+                } else {
+                    preferences[SessionPreferenceKeys.PENDING_VERIFICATION_VALID_UPTO] = pending.validUpto
+                }
+            }
+        }
+    }
+
+    suspend fun getPendingVerification(): PendingVerificationSession? {
+        val preferences = dataStore.readPreferencesSafe()
+        val id = preferences[SessionPreferenceKeys.PENDING_VERIFICATION_ID]?.takeIf { it.isNotBlank() }
+            ?: return null
+        return PendingVerificationSession(
+            verificationId = id,
+            validUpto = preferences[SessionPreferenceKeys.PENDING_VERIFICATION_VALID_UPTO],
+        )
+    }
 }

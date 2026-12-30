@@ -70,6 +70,35 @@ internal object WorkerConstants {
     const val STATUS_ASSESSMENT = "ASSESSMENT"
     const val STATUS_VERIFIED = "VERIFIED"
     const val STATUS_REJECTED = "REJECTED"
+    const val STATUS_INITIATED = "INITIATED"
+    const val STATUS_AUTHENTICATED = "AUTHENTICATED"
+    const val STATUS_MANUAL_REVIEW = "MANUAL_REVIEW"
+    const val STATUS_EXPIRED = "EXPIRED"
+    const val STATUS_FAILED = "FAILED"
+
+    const val VERIFICATION_CALLBACK_SCHEME = "kvickly"
+    const val VERIFICATION_CALLBACK_HOST = "verification"
+    const val VERIFICATION_CALLBACK_PATH = "/callback"
+    const val QUERY_PARAM_SUCCESS = "success"
+    const val QUERY_PARAM_SCOPE = "scope"
+    const val QUERY_PARAM_ERR_CODE = "errCode"
+    const val QUERY_PARAM_ERR_MESSAGE = "errMessage"
+    const val QUERY_PARAM_ERROR = "error"
+    const val QUERY_PARAM_ERROR_DESCRIPTION = "error_description"
+    const val PATH_PARAM_VERIFICATION_ID = "verificationId"
+    const val VERIFICATION_TRUE_VALUE = "true"
+    const val VERIFICATION_REDIRECT_DOT_COUNT = 4
+    const val VERIFICATION_DOT_ANIMATION_MS = 380
+    const val VERIFICATION_DOT_MIN_INDEX = 0
+    const val VERIFICATION_SUCCESS_INITIAL_DOT = 1
+    const val VERIFICATION_PROGRESS_FULL_SWEEP = 270f
+    const val VERIFICATION_PROGRESS_START_ANGLE = -90f
+    const val VERIFICATION_PROGRESS_ROTATION_DEG = 360f
+    const val VERIFICATION_PROGRESS_ZERO_ANGLE = 0f
+    const val VERIFICATION_PROGRESS_DURATION_MS = 1000
+    const val VERIFICATION_LAUNCH_DELAY_MS = 600L
+    const val VERIFICATION_SPINNER_LABEL = "verification_spinner"
+    const val VERIFICATION_ROTATION_LABEL = "verification_rotation"
 
     const val KEY_STEP = "worker_onboarding_step"
     const val KEY_NAME = "worker_onboarding_name"

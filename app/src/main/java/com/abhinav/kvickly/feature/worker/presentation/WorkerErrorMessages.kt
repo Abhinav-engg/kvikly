@@ -35,6 +35,10 @@ object WorkerErrorMessages {
             is WorkerError.InvalidFileType -> UiText(R.string.worker_error_invalid_file_type)
             is WorkerError.FileReadError -> UiText(R.string.worker_error_file_read)
             is WorkerError.StorageError -> UiText(R.string.worker_error_storage)
+            is WorkerError.AlreadyVerified -> UiText(R.string.worker_verify_error_already_verified)
+            is WorkerError.VerificationNotFound -> UiText(R.string.worker_verify_error_not_found)
+            is WorkerError.DigiLockerNotAuthenticated -> UiText(R.string.worker_verify_error_not_authenticated)
+            is WorkerError.KycProviderError -> UiText(R.string.worker_verify_error_provider)
             is WorkerError.Server -> UiText(R.string.worker_error_server)
             is WorkerError.Unknown -> UiText(R.string.worker_error_unknown)
         }

@@ -25,6 +25,10 @@ internal object NetworkConstants {
     const val ME_NAME_PATH = "api/v1/me/name"
     const val WORKER_PROFILE_PATH = "api/v1/worker/profile"
     const val WORKER_PROFILE_PICTURE_PATH = "api/v1/worker/profile/profile-picture"
+    const val WORKER_VERIFICATION_DIGILOCKER_PATH = "api/v1/workers/me/verifications/digilocker"
+    const val WORKER_VERIFICATION_COMPLETE_PATH = "api/v1/workers/me/verifications/{verificationId}/complete"
+    const val WORKER_VERIFICATION_LATEST_PATH = "api/v1/workers/me/verifications/latest"
+    const val PATH_PARAM_VERIFICATION_ID = "verificationId"
     const val OTP_PATH_PREFIX = "/auth/otp/"
     const val ROOT_PATH = "/"
 
@@ -82,4 +86,8 @@ internal object NetworkConstants {
     const val ERROR_INVALID_FILE_TYPE = "INVALID_FILE_TYPE"
     const val ERROR_STORAGE_ERROR = "STORAGE_ERROR"
     const val ERROR_FILE_READ_ERROR = "FILE_READ_ERROR"
+    const val ERROR_ALREADY_VERIFIED = "ALREADY_VERIFIED"
+    const val ERROR_VERIFICATION_NOT_FOUND = "VERIFICATION_NOT_FOUND"
+    const val ERROR_DIGILOCKER_NOT_AUTHENTICATED = "DIGILOCKER_NOT_AUTHENTICATED"
+    const val ERROR_KYC_PROVIDER_ERROR = "KYC_PROVIDER_ERROR"
 }
