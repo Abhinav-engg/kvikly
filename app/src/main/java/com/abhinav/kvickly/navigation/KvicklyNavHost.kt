@@ -37,9 +37,13 @@ import com.abhinav.kvickly.feature.auth.presentation.UiText
 import com.abhinav.kvickly.feature.home.HomeScreen
 import com.abhinav.kvickly.feature.onboarding.presentation.OnboardingScreen
 import com.abhinav.kvickly.feature.profile.ProfileScreen
+import com.abhinav.kvickly.feature.worker.domain.models.VerificationCallbackPayload
 import com.abhinav.kvickly.feature.worker.onboarding.WorkerOnboardingScreen
-import com.abhinav.kvickly.feature.worker.status.WorkerVerificationStatusScreen
+import com.abhinav.kvickly.feature.worker.verification.WorkerVerificationScreen
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
 @Composable
@@ -47,6 +51,7 @@ fun KvicklyNavHost(
     startDestination: AppStartDestination,
     forcedLogoutMessages: Flow<UiText>,
     modifier: Modifier = Modifier,
+    pendingVerificationCallbacks: StateFlow<VerificationCallbackPayload?> = MutableStateFlow(null),
     navController: NavHostController = rememberNavController(),
 ) {
     val initialRoute = remember(startDestination) { mapAppStartToRoute(startDestination) }
@@ -59,6 +64,21 @@ fun KvicklyNavHost(
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             forcedLogoutMessages.collect { message ->
                 navController.navigateClearingBackStack(AppRoute.PhoneAuth(noticeResId = message.resId))
+            }
+        }
+    }
+
+    LaunchedEffect(pendingVerificationCallbacks, lifecycleOwner) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            pendingVerificationCallbacks.filterNotNull().collect {
+                val isAlreadyOnVerification = navController.currentBackStackEntry
+                    ?.destination
+                    ?.hasRoute<AppRoute.WorkerVerificationStatus>() == true
+                if (!isAlreadyOnVerification) {
+                    navController.navigate(AppRoute.WorkerVerificationStatus) {
+                        launchSingleTop = true
+                    }
+                }
             }
         }
     }
@@ -255,7 +275,7 @@ fun KvicklyNavHost(
             }
 
             composable<AppRoute.WorkerVerificationStatus> {
-                WorkerVerificationStatusScreen(
+                WorkerVerificationScreen(
                     onNavigateToOnboarding = {
                         navController.navigateClearingBackStack(AppRoute.WorkerOnboarding)
                     },

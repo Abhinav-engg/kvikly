@@ -11,7 +11,7 @@ import coil.decode.SvgDecoder
 import coil.request.ImageRequest
 
 @Composable
-internal fun OnboardingSvgImage(
+fun OnboardingSvgImage(
     @RawRes rawRes: Int,
     contentDescription: String?,
     modifier: Modifier = Modifier,
